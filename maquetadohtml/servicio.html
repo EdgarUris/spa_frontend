@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spa Sewa Ta'a - Detalle del servicio">
+  <meta name="keywords" content="spa, tratamiento, reserva, servicio">
+  <meta name="author" content="Equipo Azul">
+  <meta name="robots" content="index, follow">
+  <title>Spa Sewa Ta'a - Detalle del servicio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belgrano&family=Bellota:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <!-- menu hamburguesa animado el checkbox controla el boton y el ul -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    <label for="menu-toggle" class="menu-button" aria-label="Menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <a href="index.html" class="logo">
+      <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+    </a>
+    <span class="topbar-spacer"></span>
+
+    <!-- menu desplegable -->
+    <nav class="menu-desplegable" aria-label="Menú principal">
+      <div class="menu-top">
+        <a href="index.html" class="menu-logo">
+          <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+        </a>
+      </div>
+      <ul>
+        <li><a href="mis-reservaciones.html">Reservaciones</a></li>
+        <li><a href="mi-perfil.html">Mi perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="servicio">
+    <!-- espacio reservado para la foto del servicio de la api -->
+    <div class="servicio-foto">
+      <!-- <img src="img/img_servicio_trat_facial.png" alt="Tratamiento facial"> -->
+      <span>Espacio para la foto del servicio</span>
+    </div>
+
+    <div class="cinta">Tratamientos faciales</div>
+
+    <section class="servicio-contenido">
+      <h1 class="servicio-titulo">Mascarilla facial</h1>
+      <p class="servicio-desc">
+        Tratamiento facial de limpieza e hidratación profunda. Ayuda a renovar la
+        piel, devolverle su luminosidad y dejar una sensación de frescura y
+        relax durante todo el momento.
+      </p>
+
+      <div class="servicio-meta">
+        <div class="meta-item">
+          <strong>Duración aprox.</strong>
+          <span>60 minutos</span>
+        </div>
+        <div class="meta-item">
+          <strong>Costo</strong>
+          <span>$100 mxn</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-wrap">
+      <a href="#proceso-reserva" class="btn-grande">Reservar este servicio</a>
+    </div>
+
+    <div class="cinta" id="proceso-reserva">Proceso de reserva</div>
+
+    <div class="reserva-nueva">
+      <!--separe la reserva en pasos para no poner el servicio-->
+      <!--admito que le copié a un spa random de españa pero es un mejor flujo que el actual-->
+      <!-- paso 1: horario (mes, dias y horas, como en el ejemplo) -->
+      <section class="paso">
+        <div class="contenedor">
+          <h2 class="paso-titulo">Paso 1. Elige la fecha de tu cita</h2>
+
+          <div class="calendario">
+            <div class="calendario-mes">Diciembre, 2026</div>
+
+            <div class="calendario-dias">
+              <div class="calendario-dias-lista">
+                <input type="radio" name="fecha" id="fecha-3" class="radio-input">
+                <label for="fecha-3" class="cal-dia">JUE<br>3</label>
+
+                <input type="radio" name="fecha" id="fecha-4" class="radio-input">
+                <label for="fecha-4" class="cal-dia">VIE<br>4</label>
+
+                <input type="radio" name="fecha" id="fecha-5" class="radio-input">
+                <label for="fecha-5" class="cal-dia">SÁB<br>5</label>
+
+                <input type="radio" name="fecha" id="fecha-6" class="radio-input">
+                <label for="fecha-6" class="cal-dia">DOM<br>6</label>
+
+                <input type="radio" name="fecha" id="fecha-7" class="radio-input">
+                <label for="fecha-7" class="cal-dia">LUN<br>7</label>
+
+                <input type="radio" name="fecha" id="fecha-8" class="radio-input">
+                <label for="fecha-8" class="cal-dia">MAR<br>8</label>
+
+                <input type="radio" name="fecha" id="fecha-9" class="radio-input" checked>
+                <label for="fecha-9" class="cal-dia">MIÉ<br>9</label>
+
+                <input type="radio" name="fecha" id="fecha-10" class="radio-input">
+                <label for="fecha-10" class="cal-dia">JUE<br>10</label>
+
+                <input type="radio" name="fecha" id="fecha-11" class="radio-input">
+                <label for="fecha-11" class="cal-dia">VIE<br>11</label>
+
+                <input type="radio" name="fecha" id="fecha-12" class="radio-input">
+                <label for="fecha-12" class="cal-dia">SÁB<br>12</label>
+
+                <input type="radio" name="fecha" id="fecha-13" class="radio-input">
+                <label for="fecha-13" class="cal-dia">DOM<br>13</label>
+
+                <input type="radio" name="fecha" id="fecha-14" class="radio-input">
+                <label for="fecha-14" class="cal-dia">LUN<br>14</label>
+
+                <input type="radio" name="fecha" id="fecha-15" class="radio-input">
+                <label for="fecha-15" class="cal-dia">MAR<br>15</label>
+              </div>
+              <a href="#" class="cal-flecha" aria-label="Ver más días">›</a>
+            </div>
+
+            <div class="horas-preview">
+              <h3 class="turno-titulo">Horarios disponibles</h3>
+
+              <input type="radio" name="hora-general" id="hg1" class="radio-input">
+              <label for="hg1" class="slot hora-pill">10:30</label>
+
+              <input type="radio" name="hora-general" id="hg2" class="radio-input">
+              <label for="hg2" class="slot hora-pill">10:40</label>
+
+              <input type="radio" name="hora-general" id="hg3" class="radio-input">
+              <label for="hg3" class="slot hora-pill">10:50</label>
+
+              <input type="radio" name="hora-general" id="hg4" class="radio-input">
+              <label for="hg4" class="slot hora-pill">11:00</label>
+
+              <input type="radio" name="hora-general" id="hg5" class="radio-input">
+              <label for="hg5" class="slot hora-pill">11:10</label>
+
+              <input type="radio" name="hora-general" id="hg6" class="radio-input">
+              <label for="hg6" class="slot hora-pill">11:20</label>
+
+              <input type="radio" name="hora-general" id="hg7" class="radio-input">
+              <label for="hg7" class="slot hora-pill">11:30</label>
+
+              <input type="radio" name="hora-general" id="hg8" class="radio-input">
+              <label for="hg8" class="slot hora-pill">11:40</label>
+
+              <input type="radio" name="hora-general" id="hg9" class="radio-input" checked>
+              <label for="hg9" class="slot hora-pill">12:30</label>
+
+              <input type="radio" name="hora-general" id="hg10" class="radio-input">
+              <label for="hg10" class="slot hora-pill">12:40</label>
+            </div>
+
+            <p class="ver-horas"><a href="#">Ver horas de 14:00 a 18:00</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- paso 2: lista desplegable de terapeutas y horas de cada uno -->
+      <section class="paso">
+        <div class="contenedor">
+          <h2 class="paso-titulo">Paso 2. Selecciona a tu terapeuta</h2>
+
+          <!-- radios ocultos que controlan que bloque de horas se muestra -->
+          <input type="radio" name="terapeuta" id="ter-claudia" class="radio-input">
+          <input type="radio" name="terapeuta" id="ter-lucia" class="radio-input">
+          <input type="radio" name="terapeuta" id="ter-lucio" class="radio-input">
+
+          <details class="desplegable terapeutas">
+            <summary>Terapeutas que ofrecen este servicio</summary>
+            <div class="terapeuta-lista">
+              <label for="ter-claudia" class="terapeuta-opcion">
+                <span class="terapeuta-avatar">C</span>
+                <span class="terapeuta-datos">
+                  <strong>Claudia</strong>
+                  <small>Especialista en tratamientos faciales</small>
+                </span>
+                <span class="terapeuta-flecha">›</span>
+              </label>
+
+              <label for="ter-lucia" class="terapeuta-opcion">
+                <span class="terapeuta-avatar">L</span>
+                <span class="terapeuta-datos">
+                  <strong>Lucía</strong>
+                  <small>Faciales y cuidado de la piel</small>
+                </span>
+                <span class="terapeuta-flecha">›</span>
+              </label>
+
+              <label for="ter-lucio" class="terapeuta-opcion">
+                <span class="terapeuta-avatar">M</span>
+                <span class="terapeuta-datos">
+                  <strong>Lucio</strong>
+                  <small>Terapeuta senior del spa</small>
+                </span>
+                <span class="terapeuta-flecha">›</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- horas de Claudia (se muestran al elegirla) -->
+          <div class="terapeuta-horas" id="horas-claudia">
+            <h3 class="turno-titulo">Horarios disponibles de Claudia</h3>
+
+            <input type="radio" name="hora-claudia" id="hc1" class="radio-input">
+            <label for="hc1" class="slot hora-pill">10:30</label>
+
+            <input type="radio" name="hora-claudia" id="hc2" class="radio-input">
+            <label for="hc2" class="slot hora-pill">10:40</label>
+
+            <input type="radio" name="hora-claudia" id="hc3" class="radio-input">
+            <label for="hc3" class="slot hora-pill">10:50</label>
+
+            <input type="radio" name="hora-claudia" id="hc4" class="radio-input">
+            <label for="hc4" class="slot hora-pill">11:00</label>
+
+            <input type="radio" name="hora-claudia" id="hc5" class="radio-input">
+            <label for="hc5" class="slot hora-pill">11:20</label>
+
+            <input type="radio" name="hora-claudia" id="hc6" class="radio-input">
+            <label for="hc6" class="slot hora-pill">11:40</label>
+
+            <input type="radio" name="hora-claudia" id="hc7" class="radio-input">
+            <label for="hc7" class="slot hora-pill">12:10</label>
+
+            <input type="radio" name="hora-claudia" id="hc8" class="radio-input">
+            <label for="hc8" class="slot hora-pill">12:30</label>
+
+            <input type="radio" name="hora-claudia" id="hc9" class="radio-input">
+            <label for="hc9" class="slot hora-pill">12:40</label>
+
+            <input type="radio" name="hora-claudia" id="hc10" class="radio-input">
+            <label for="hc10" class="slot hora-pill">12:50</label>
+
+            <div class="cita-card">
+              <h3 class="cita-titulo">Resumen de tu cita</h3>
+              <p>
+                <strong>Servicio:</strong> Mascarilla facial<br>
+                <strong>Terapeuta:</strong> Claudia<br>
+                <strong>Fecha:</strong> 9 de diciembre de 2026<br>
+                <strong>Hora:</strong> 12:30 · <strong>Duración:</strong> 60 min<br>
+                <strong>Costo:</strong> $100 mxn
+              </p>
+              <div class="cta-wrap">
+                <a href="#" class="btn-grande">Reservar cita</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- horas de Lucía -->
+          <div class="terapeuta-horas" id="horas-lucia">
+            <h3 class="turno-titulo">Horarios disponibles de Lucía</h3>
+
+            <input type="radio" name="hora-lucia" id="hl1" class="radio-input">
+            <label for="hl1" class="slot hora-pill">09:00</label>
+
+            <input type="radio" name="hora-lucia" id="hl2" class="radio-input">
+            <label for="hl2" class="slot hora-pill">09:20</label>
+
+            <input type="radio" name="hora-lucia" id="hl3" class="radio-input">
+            <label for="hl3" class="slot hora-pill">10:00</label>
+
+            <input type="radio" name="hora-lucia" id="hl4" class="radio-input">
+            <label for="hl4" class="slot hora-pill">10:20</label>
+
+            <input type="radio" name="hora-lucia" id="hl5" class="radio-input">
+            <label for="hl5" class="slot hora-pill">11:10</label>
+
+            <input type="radio" name="hora-lucia" id="hl6" class="radio-input">
+            <label for="hl6" class="slot hora-pill">11:50</label>
+
+            <input type="radio" name="hora-lucia" id="hl7" class="radio-input">
+            <label for="hl7" class="slot hora-pill">12:10</label>
+
+            <input type="radio" name="hora-lucia" id="hl8" class="radio-input">
+            <label for="hl8" class="slot hora-pill">12:30</label>
+
+            <input type="radio" name="hora-lucia" id="hl9" class="radio-input">
+            <label for="hl9" class="slot hora-pill">13:00</label>
+
+            <div class="cita-card">
+              <h3 class="cita-titulo">Resumen de tu cita</h3>
+              <p>
+                <strong>Servicio:</strong> Mascarilla facial<br>
+                <strong>Terapeuta:</strong> Lucía<br>
+                <strong>Fecha:</strong> 9 de diciembre de 2026<br>
+                <strong>Hora:</strong> 12:30 · <strong>Duración:</strong> 60 min<br>
+                <strong>Costo:</strong> $100 mxn
+              </p>
+              <div class="cta-wrap">
+                <a href="#" class="btn-grande">Reservar cita</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- horas de Lucio -->
+          <div class="terapeuta-horas" id="horas-lucio">
+            <h3 class="turno-titulo">Horarios disponibles de Lucio</h3>
+
+            <input type="radio" name="hora-lucio" id="hm1" class="radio-input">
+            <label for="hm1" class="slot hora-pill">10:00</label>
+
+            <input type="radio" name="hora-lucio" id="hm2" class="radio-input">
+            <label for="hm2" class="slot hora-pill">10:30</label>
+
+            <input type="radio" name="hora-lucio" id="hm3" class="radio-input">
+            <label for="hm3" class="slot hora-pill">11:00</label>
+
+            <input type="radio" name="hora-lucio" id="hm4" class="radio-input">
+            <label for="hm4" class="slot hora-pill">11:30</label>
+
+            <input type="radio" name="hora-lucio" id="hm5" class="radio-input">
+            <label for="hm5" class="slot hora-pill">12:00</label>
+
+            <input type="radio" name="hora-lucio" id="hm6" class="radio-input">
+            <label for="hm6" class="slot hora-pill">12:30</label>
+
+            <input type="radio" name="hora-lucio" id="hm7" class="radio-input">
+            <label for="hm7" class="slot hora-pill">13:30</label>
+
+            <input type="radio" name="hora-lucio" id="hm8" class="radio-input">
+            <label for="hm8" class="slot hora-pill">14:00</label>
+
+            <div class="cita-card">
+              <h3 class="cita-titulo">Resumen de tu cita</h3>
+              <p>
+                <strong>Servicio:</strong> Mascarilla facial<br>
+                <strong>Terapeuta:</strong> Lucio<br>
+                <strong>Fecha:</strong> 9 de diciembre de 2026<br>
+                <strong>Hora:</strong> 12:30 · <strong>Duración:</strong> 60 min<br>
+                <strong>Costo:</strong> $100 mxn
+              </p>
+              <div class="cta-wrap">
+                <a href="#" class="btn-grande">Reservar cita</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo_light.png" alt="Logo Spa Sewa Ta'a">
+    <p>Spa Sewa Ta'a</p>
+    <small>© Equipo Azul</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spa Sewa Ta'a - Mi perfil">
+  <meta name="keywords" content="spa, tratamiento, reserva, servicio, perfil">
+  <meta name="author" content="Equipo Azul">
+  <meta name="robots" content="index, follow">
+  <title>Spa Sewa Ta'a - Mi perfil</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belgrano&family=Bellota:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <!-- menu hamburguesa animado el checkbox controla el boton y el ul -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    <label for="menu-toggle" class="menu-button" aria-label="Menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <a href="index.html" class="logo">
+      <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+    </a>
+    <span class="topbar-spacer"></span>
+
+    <!-- menu desplegable -->
+    <nav class="menu-desplegable" aria-label="Menú principal">
+      <div class="menu-top">
+        <a href="index.html" class="menu-logo">
+          <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+        </a>
+      </div>
+      <ul>
+        <li><a href="mis-reservaciones.html">Reservaciones</a></li>
+        <li><a href="mi-perfil.html">Mi perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="perfil">
+    <div class="cinta">Mi perfil</div>
+
+    <section class="perfil-cabecera">
+      <!-- espacio del avatar; aqui se puede cambiar por <img> -->
+       <!--POR CIERTO el perfil avatar no se si consideremos una foto de perfil
+       pero no se si lo ocupemos, lo podemos borrar noma-->
+      <div class="perfil-avatar">:D</div>
+      <h1 class="perfil-nombre">ClienteBonito</h1>
+      <p class="perfil-usuario">@clientebonito</p>
+    </section>
+
+    <section class="perfil-contenido">
+      <h2 class="perfil-titulo">Mis datos</h2>
+
+      <div class="dato-card">
+        Nombre: Cliente Bonito<br>
+        Correo: clientebonito@gmail.com<br>
+        Teléfono: 6442 67 6869<br>
+      </div>
+
+      <h2 class="perfil-titulo">Mi cuenta</h2>
+      <div class="perfil-acciones">
+        <a href="#" class="btn-grande">Editar mis datos</a>
+        <a href="mis-reservaciones.html" class="btn btn-outline">Mis reservaciones</a>
+        <a href="index.html" class="btn btn-outline">Cerrar sesión</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo_light.png" alt="Logo Spa Sewa Ta'a">
+    <p>Spa Sewa Ta'a</p>
+    <small>© Equipo Azul</small>
+  </footer>
+</body>
+</html>

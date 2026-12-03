@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spa Sewa Ta'a - Inicio de sesión">
+  <meta name="keywords" content="spa, tratamiento, reserva, servicio, iniciar sesión">
+  <meta name="author" content="Equipo Azul">
+  <meta name="robots" content="index, follow">
+  <title>Spa Sewa Ta'a - Inicio de sesión</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belgrano&family=Bellota:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth">
+  <header class="topbar">
+    <!-- menu hamburguesa animado el checkbox controla el boton y el ul -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    <label for="menu-toggle" class="menu-button" aria-label="Menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <a href="#" class="logo">
+      <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+    </a>
+    <span class="topbar-spacer"></span>
+
+    <!-- menu desplegable -->
+    <nav class="menu-desplegable" aria-label="Menú principal">
+      <div class="menu-top">
+        <a href="#" class="menu-logo">
+          <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+        </a>
+      </div>
+      <ul>
+        <li><a href="#">Reservaciones</a></li>
+        <li><a href="#">Mi perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <div class="cinta">Inicia sesión</div>
+
+    <div class="contenedor">
+      <section class="auth-card">
+        <h2 class="auth-titulo">Bienvenido de nuevo</h2>
+        <p class="auth-sub">Ingresa tus datos para acceder a tus reservaciones.</p>
+
+        <form class="auth-form" action="#" method="post">
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+
+          <div class="auth-extra">
+            <label class="check">
+              <input type="checkbox" name="recordar" class="radio-input">
+              <span class="punto"></span>
+              <span class="check-texto">Recordarme</span>
+            </label>
+            <a href="#" class="auth-enlace">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div class="cta-wrap">
+            <button type="submit" class="btn-grande btn-confirmar">Iniciar sesión</button>
+          </div>
+        </form>
+
+        <hr class="divisor">
+
+        <p class="auth-pie">
+          ¿Aún no tienes cuenta? <a href="#" class="auth-enlace">Regístrate aquí</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo_light.png" alt="Logo Spa Sewa Ta'a">
+    <p>Spa Sewa Ta'a</p>
+    <small>© Equipo Azul</small>
+  </footer>
+</body>
+</html>

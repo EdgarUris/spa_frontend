@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spa Sewa Ta'a - Información de la categoría Tratamientos faciales">
+  <meta name="keywords" content="spa, tratamiento, reserva, servicio, categoria">
+  <meta name="author" content="Equipo Azul">
+  <meta name="robots" content="index, follow">
+  <title>Spa Sewa Ta'a - Tratamientos faciales</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belgrano&family=Bellota:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <!-- menu hamburguesa animado el checkbox controla el boton y el ul -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    <label for="menu-toggle" class="menu-button" aria-label="Menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <a href="index.html" class="logo">
+      <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+    </a>
+    <span class="topbar-spacer"></span>
+
+    <!-- menu desplegable -->
+    <nav class="menu-desplegable" aria-label="Menú principal">
+      <div class="menu-top">
+        <a href="index.html" class="menu-logo">
+          <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
+        </a>
+      </div>
+      <ul>
+        <li><a href="mis-reservaciones.html">Reservaciones</a></li>
+        <li><a href="mi-perfil.html">Mi perfil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="categoria">
+    <img src="img/img_servicio_trat_facial.png" alt="Tratamiento facial en el spa" class="portada">
+    <div class="cinta">Tratamientos faciales</div>
+
+    <p class="categoria-intro">
+      Dedicamos cada tratamiento facial a cuidar tu piel con productos suaves y
+      manos expertas. Elige el servicio que más te guste y regálate un momento
+      de calma para ti.
+    </p>
+    <h2 class="categoria-titulo">Servicios de esta categoría</h2>
+
+    <!--en esta rejilla iran todoslos servicios de una categoria de las que tnemos-->
+    <!--cada article-->
+    <div class="rejilla-busqueda">
+      <article class="tarjeta-servicio cat-faciales">
+        <img src="img/img_servicio_trat_facial.png" alt="Mascarilla facial" class="tarjeta-img">
+        <span class="tarjeta-categoria">Faciales</span>
+        <h3>Mascarilla facial</h3>
+        <p class="tarjeta-desc">Hidratación y renovación para una piel luminosa.</p>
+        <div class="tarjeta-meta"><span>60 min</span><span>$100 mxn</span></div>
+        <div class="tarjeta-acciones">
+          <a href="servicio.html" class="btn">Ver más</a>
+          <a href="reserva.html" class="btn btn-outline">Reservar</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-servicio cat-faciales">
+        <img src="img/img_servicio_trat_facial.png" alt="Limpieza profunda" class="tarjeta-img">
+        <span class="tarjeta-categoria">Faciales</span>
+        <h3>Limpieza profunda</h3>
+        <p class="tarjeta-desc">Limpieza e hidratación profunda del rostro.</p>
+        <div class="tarjeta-meta"><span>60 min</span><span>$100 mxn</span></div>
+        <div class="tarjeta-acciones">
+          <a href="servicio.html" class="btn">Ver más</a>
+          <a href="reserva.html" class="btn btn-outline">Reservar</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-servicio cat-faciales">
+        <img src="img/img_servicio_trat_facial.png" alt="Toallas calientes" class="tarjeta-img">
+        <span class="tarjeta-categoria">Faciales</span>
+        <h3>Toallas calientes</h3>
+        <p class="tarjeta-desc">Relaja los músculos del rostro con calor suave.</p>
+        <div class="tarjeta-meta"><span>45 min</span><span>$90 mxn</span></div>
+        <div class="tarjeta-acciones">
+          <a href="servicio.html" class="btn">Ver más</a>
+          <a href="reserva.html" class="btn btn-outline">Reservar</a>
+        </div>
+      </article>
+
+      <article class="tarjeta-servicio cat-faciales">
+        <img src="img/img_servicio_trat_facial.png" alt="Tratamiento hidratante" class="tarjeta-img">
+        <span class="tarjeta-categoria">Faciales</span>
+        <h3>Tratamiento hidratante</h3>
+        <p class="tarjeta-desc">Nutre y suaviza la piel devolviéndole su brillo.</p>
+        <div class="tarjeta-meta"><span>50 min</span><span>$95 mxn</span></div>
+        <div class="tarjeta-acciones">
+          <a href="servicio.html" class="btn">Ver más</a>
+          <a href="reserva.html" class="btn btn-outline">Reservar</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo_light.png" alt="Logo Spa Sewa Ta'a">
+    <p>Spa Sewa Ta'a</p>
+    <small>© Equipo Azul</small>
+  </footer>
+</body>
+</html>
