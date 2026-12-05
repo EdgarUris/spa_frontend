@@ -22,7 +22,7 @@
       <span></span>
       <span></span>
     </label>
-    <a href="#" class="logo">
+    <a href="index.html" class="logo">
       <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
     </a>
     <span class="topbar-spacer"></span>
@@ -30,13 +30,13 @@
     <!-- menu desplegable -->
     <nav class="menu-desplegable" aria-label="Menú principal">
       <div class="menu-top">
-        <a href="#" class="menu-logo">
+        <a href="index.html" class="menu-logo">
           <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
         </a>
       </div>
       <ul>
-        <li><a href="#">Reservaciones</a></li>
-        <li><a href="#">Mi perfil</a></li>
+        <li><a href="mis-reservaciones.html">Reservaciones</a></li>
+        <li><a href="mi-perfil.html">Mi perfil</a></li>
       </ul>
     </nav>
   </header>
@@ -49,15 +49,15 @@
         <h2 class="auth-titulo">Bienvenido de nuevo</h2>
         <p class="auth-sub">Ingresa tus datos para acceder a tus reservaciones.</p>
 
-        <form class="auth-form" action="#" method="post">
+        <form class="auth-form" id="form-login" novalidate>
           <div class="campo">
-            <label for="correo">Correo electrónico</label>
-            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" placeholder="Tu nombre de usuario" autocomplete="username" required>
           </div>
 
           <div class="campo">
             <label for="password">Contraseña</label>
-            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
           </div>
 
           <div class="auth-extra">
@@ -69,15 +69,17 @@
             <a href="#" class="auth-enlace">¿Olvidaste tu contraseña?</a>
           </div>
 
+          <p class="form-mensaje" id="login-mensaje" role="alert" hidden></p>
+
           <div class="cta-wrap">
-            <button type="submit" class="btn-grande btn-confirmar">Iniciar sesión</button>
+            <button type="submit" class="btn-grande btn-confirmar" id="btn-login">Iniciar sesión</button>
           </div>
         </form>
 
         <hr class="divisor">
 
         <p class="auth-pie">
-          ¿Aún no tienes cuenta? <a href="#" class="auth-enlace">Regístrate aquí</a>
+          ¿Aún no tienes cuenta? <a href="registro.html" class="auth-enlace">Regístrate aquí</a>
         </p>
       </section>
     </div>
@@ -88,5 +90,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/login.js"></script>
 </body>
 </html>

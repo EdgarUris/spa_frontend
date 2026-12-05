@@ -42,3 +42,5 @@ const headers = { 'Content-Type': 'application/json' };
 
     return data;
 }
+
+export default request;

@@ -14,10 +14,10 @@ class AuthService {
             localStorage.setItem('token', data.token);
             localStorage.setItem('user', username);
         } else {
-            throw new Error("Ocurrió un error al iniciar sesión");
+            throw new Error('No se recibió el token de sesión');
         }
 
-        return data;
+        return { username, token: data.token };
     }
 
     // Cerrar sesion: borrar los datos guardados
@@ -27,7 +27,7 @@ class AuthService {
     }
 
     static isAuthenticated() {
-        return localStorage.getItem('token');
+        return Boolean(localStorage.getItem('token'));
     }
 
     static getUser() {

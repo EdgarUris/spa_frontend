@@ -56,7 +56,7 @@ async function registrarUsuario(evento) {
 
   try {
     await UsuarioService.registrar({ username, email: correo, password });
-    window.location.href = 'index.html';
+    window.location.href = 'inicio-sesion.html';
   } catch (error) {
     // api.js ya extrae el mensaje del ErrorDTO del backend
     mostrarMensaje(error.message || 'No se pudo completar el registro.', true);
