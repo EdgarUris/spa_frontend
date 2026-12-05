@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Spa Sewa Ta'a - Bienvenido">
+  <meta name="description" content="Spa Sewa Ta'a - Bienvenido">
   <meta name="keywords" content="spa, tratamiento, reserva, servicio">
   <meta name="author" content="Equipo Azul">
   <meta name="robots" content="index, follow">
@@ -22,7 +22,7 @@
       <span></span>
       <span></span>
     </label>
-    <a href="#" class="logo">
+    <a href="index.html" class="logo">
       <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
     </a>
     <span class="topbar-spacer"></span>
@@ -30,13 +30,14 @@
     <!-- menu desplegable -->
     <nav class="menu-desplegable" aria-label="Menú principal">
       <div class="menu-top">
-        <a href="#" class="menu-logo">
+        <a href="index.html" class="menu-logo">
           <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
         </a>
       </div>
-      <ul>
-        <li><a href="#">Reservaciones</a></li>
-        <li><a href="#">Mi perfil</a></li>
+      <ul id="menu-links">
+        <li><a href="mis-reservaciones.html">Reservaciones</a></li>
+        <li><a href="mi-perfil.html">Mi perfil</a></li>
+        <li id="menu-sesion-item"><a href="inicio-sesion.html" id="enlace-sesion">Iniciar sesión</a></li>
       </ul>
     </nav>
   </header>
@@ -74,7 +75,8 @@
     <!-- servicios -->
     <section class="servicios">
       <div class="contenedor">
-        <div class="rejilla-servicios">
+        <p class="form-mensaje" id="estado-servicios" role="status" hidden></p>
+        <div class="rejilla-servicios" id="rejilla-servicios">
           <!-- tiene un flexbox, aqui iria tambien lo del thymeleaf si acaso quieren agregar otro tratamiento, sino lo dejamos asi-->
 
           <!-- articulo tratamiento facial -->
@@ -116,7 +118,6 @@
               <a href="#" class="btn">Ver Más</a>
             </div>
           </article>
-
         </div>
       </div>
     </section>
@@ -127,5 +128,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/index.js"></script>
 </body>
 </html>
