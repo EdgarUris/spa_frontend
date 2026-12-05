@@ -5,7 +5,7 @@ class UsuarioService {
     
     //POST /api/usuario { username, email, password }
     static async registrar(usuario) {
-        return request('/usuario', {
+        return request('/usuarios', {
             method: 'POST',
             body: usuario,
             requiresAuth: false
@@ -14,7 +14,7 @@ class UsuarioService {
 
     //GET /api/usuario/{id}
     static async obtenerPorId(id) {
-        return request(`/usuario/${id}`);
+        return request(`/usuarios/${id}`);
     }
 }
 

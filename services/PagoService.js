@@ -3,12 +3,12 @@ import request from './api.js';
 class PagoService {
     // GET /api/pago/mine
     static async verMisPagos() {
-        return request('/pago/mine');
+        return request('/pagos/mine');
     }
 
     // POST /api/pago/cita/{idCita} -> { idMetodoPago }
     static async pagarCita(idCita, idMetodoPago) {
-        return request(`/pago/cita/${idCita}`, {
+        return request(`/pagos/cita/${idCita}`, {
             method: 'POST',
             body: { idMetodoPago }
         });

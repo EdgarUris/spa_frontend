@@ -13,12 +13,12 @@ class SalaService {
 
     // GET /api/salas/sucursal/{idSucursal}
     static async obtenerPorSucursal(idSucursal) {
-        return request(`/salas/sucursal/${idSucursal}`);
+        return request(`/sucursales/${idSucursal}/salas`);
     }
 
     // GET /api/salas/sucursal/{idSucursal}/activas
     static async obtenerActivasPorSucursal(idSucursal) {
-        return request(`/salas/sucursal/${idSucursal}/activas`);
+        return request(`/sucursales/${idSucursal}/salas/activas`);
     }
 }
 

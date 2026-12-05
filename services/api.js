@@ -7,7 +7,7 @@ export const BASE_URL = "http://localhost:8080/api";
 export async function request(path, options = {}) {
     const { method = 'GET', body, requiresAuth = true } = options;
 
-    const headers = { 'Content-Type': 'application/json' };
+const headers = { 'Content-Type': 'application/json' };
 
     //las rutas protegidas necesitan el token guardado del inicio sesion
     if (requiresAuth) {
@@ -18,8 +18,8 @@ export async function request(path, options = {}) {
     }
 
     const response = await fetch(`${BASE_URL}${path}`, {
-        method: method,
-        headers: headers,
+        method,
+        headers,
         body: body !== undefined ? JSON.stringify(body) : undefined
     });
 
@@ -28,6 +28,11 @@ export async function request(path, options = {}) {
 
     //atrapar errores de la peticion
     if (!response.ok) {
+        if (response.status === 401 && requiresAuth) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+        }
+
         const errorMsg = data?.detalles?.join(', ')
             || data?.mensaje
             || data?.error
