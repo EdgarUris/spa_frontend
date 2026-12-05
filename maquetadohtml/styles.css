@@ -1475,6 +1475,40 @@ h1, h2, h3 {
   padding: 4px 0 18px;
 }
 
+/* mensajes y campos invalidos del formulario de registro */
+.form-mensaje {
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--secundario);
+  background: var(--primario-suave);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.form-mensaje[hidden] {
+  display: none;
+}
+
+.form-mensaje.error {
+  color: #8b2e2e;
+  background: #fbe9e9;
+}
+
+.campo input.is-invalid {
+  border-color: #b85c5c;
+  box-shadow: 0 0 0 3px rgba(184, 92, 92, .16);
+}
+
+.check.is-invalid .punto {
+  border-color: #b85c5c;
+}
+
+.btn-grande:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
 /* tablet: tarjeta un poco mas ancha y con mas aire */
 @media (376px <= width <= 768px) {
   .auth-card {
