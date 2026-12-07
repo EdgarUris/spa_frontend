@@ -34,7 +34,8 @@
           <img src="img/logo_dark.png" alt="Logo Spa Sewa Ta'a">
         </a>
       </div>
-      <ul>
+      <ul id="menu-links">
+        <li><a href="buscar-servicios.html">Categorías</a></li>
         <li><a href="mis-reservaciones.html">Reservaciones</a></li>
         <li><a href="mi-perfil.html">Mi perfil</a></li>
       </ul>
@@ -44,171 +45,20 @@
   <main class="buscador">
     <div class="cinta">Buscar servicios</div>
 
-    <!-- filtros solo con CSS: los radios quedan ocultos y las etiquetas son la barra -->
-     <!-- funcionaria algo asi pero es con css y lo debemos cambiar a js-->
-    <input type="radio" name="categoria" id="filtro-todas" class="radio-input" checked>
-    <input type="radio" name="categoria" id="filtro-faciales" class="radio-input">
-    <input type="radio" name="categoria" id="filtro-peluqueria" class="radio-input">
-    <input type="radio" name="categoria" id="filtro-masaje" class="radio-input">
-    <input type="radio" name="categoria" id="filtro-sauna" class="radio-input">
-
-    <div class="barra-categorias" aria-label="Categorías de servicios">
-      <label for="filtro-todas" class="cat-chip">Todas</label>
-      <label for="filtro-faciales" class="cat-chip">Faciales</label>
-      <label for="filtro-peluqueria" class="cat-chip">Peluquería</label>
-      <label for="filtro-masaje" class="cat-chip">Masaje</label>
-      <label for="filtro-sauna" class="cat-chip">Sauna</label>
+    <div class="barra-categorias" id="barra-categorias" aria-label="Categorías de servicios">
+      <button type="button" class="cat-chip activa" data-categoria="TODAS">Todas</button>
     </div>
 
-    <!--en la rejilla de busqueda irán todas las tarjetas de los servicios-->
-    <div class="rejilla-busqueda">
-      <!-- categoria: faciales -->
-      <article class="tarjeta-servicio cat-faciales">
-        <img src="img/img_servicio_trat_facial.png" alt="Mascarilla facial" class="tarjeta-img">
-        <span class="tarjeta-categoria">Faciales</span>
-        <h3>Mascarilla facial</h3>
-        <p class="tarjeta-desc">Hidratación y renovación para una piel luminosa.</p>
-        <div class="tarjeta-meta"><span>60 min</span><span>$100 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
+    <section class="categoria" id="detalle-categoria" hidden>
+      <img src="img/img_servicio_trat_facial.png" alt="" class="portada" id="categoria-portada">
+      <div class="cinta" id="categoria-cinta">Categoría</div>
+      <p class="categoria-intro" id="categoria-intro"></p>
+      <h2 class="categoria-titulo" id="categoria-subtitulo">Servicios de esta categoría</h2>
+    </section>
 
-      <article class="tarjeta-servicio cat-faciales">
-        <img src="img/img_servicio_trat_facial.png" alt="Limpieza profunda" class="tarjeta-img">
-        <span class="tarjeta-categoria">Faciales</span>
-        <h3>Limpieza profunda</h3>
-        <p class="tarjeta-desc">Limpieza e hidratación profunda del rostro.</p>
-        <div class="tarjeta-meta"><span>60 min</span><span>$100 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-faciales">
-        <img src="img/img_servicio_trat_facial.png" alt="Toallas calientes" class="tarjeta-img">
-        <span class="tarjeta-categoria">Faciales</span>
-        <h3>Toallas calientes</h3>
-        <p class="tarjeta-desc">Relaja los músculos del rostro con calor suave.</p>
-        <div class="tarjeta-meta"><span>45 min</span><span>$90 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <!-- categoria: peluqueria -->
-      <article class="tarjeta-servicio cat-peluqueria">
-        <img src="img/img_servicio_peluqueria.png" alt="Corte de cabello" class="tarjeta-img">
-        <span class="tarjeta-categoria">Peluquería</span>
-        <h3>Corte de cabello</h3>
-        <p class="tarjeta-desc">Corte personalizado con un momento de relax.</p>
-        <div class="tarjeta-meta"><span>45 min</span><span>$120 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-peluqueria">
-        <img src="img/img_servicio_peluqueria.png" alt="Lavado y peinado" class="tarjeta-img">
-        <span class="tarjeta-categoria">Peluquería</span>
-        <h3>Lavado y peinado</h3>
-        <p class="tarjeta-desc">Lavado con productos suaves y peinado final.</p>
-        <div class="tarjeta-meta"><span>60 min</span><span>$110 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-peluqueria">
-        <img src="img/img_servicio_peluqueria.png" alt="Coloración de cabello" class="tarjeta-img">
-        <span class="tarjeta-categoria">Peluquería</span>
-        <h3>Coloración</h3>
-        <p class="tarjeta-desc">Color y brillo para renovar tu look.</p>
-        <div class="tarjeta-meta"><span>90 min</span><span>$180 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <!-- categoria: masaje -->
-      <article class="tarjeta-servicio cat-masaje">
-        <img src="img/img_servicio_masaje.png" alt="Masaje relajante" class="tarjeta-img">
-        <span class="tarjeta-categoria">Masaje</span>
-        <h3>Masaje relajante</h3>
-        <p class="tarjeta-desc">Masaje corporal para liberar tensión y estrés.</p>
-        <div class="tarjeta-meta"><span>60 min</span><span>$150 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-masaje">
-        <img src="img/img_servicio_masaje.png" alt="Masaje de tejido profundo" class="tarjeta-img">
-        <span class="tarjeta-categoria">Masaje</span>
-        <h3>Tejido profundo</h3>
-        <p class="tarjeta-desc">Trabaja los puntos de tensión más profundos.</p>
-        <div class="tarjeta-meta"><span>75 min</span><span>$180 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-masaje">
-        <img src="img/img_servicio_masaje.png" alt="Masaje con aceites" class="tarjeta-img">
-        <span class="tarjeta-categoria">Masaje</span>
-        <h3>Masaje con aceites</h3>
-        <p class="tarjeta-desc">Aromas suaves que acompañan el masaje corporal.</p>
-        <div class="tarjeta-meta"><span>60 min</span><span>$160 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <!-- categoria: sauna -->
-      <article class="tarjeta-servicio cat-sauna">
-        <img src="img/img_servicio_sauna.png" alt="Sauna individual" class="tarjeta-img">
-        <span class="tarjeta-categoria">Sauna</span>
-        <h3>Sauna individual</h3>
-        <p class="tarjeta-desc">Sesión de sauna para renovar cuerpo y mente.</p>
-        <div class="tarjeta-meta"><span>30 min</span><span>$80 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-sauna">
-        <img src="img/img_servicio_sauna.png" alt="Sauna en pareja" class="tarjeta-img">
-        <span class="tarjeta-categoria">Sauna</span>
-        <h3>Sauna en pareja</h3>
-        <p class="tarjeta-desc">Comparte un momento de calma y descanso.</p>
-        <div class="tarjeta-meta"><span>30 min</span><span>$130 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
-
-      <article class="tarjeta-servicio cat-sauna">
-        <img src="img/img_servicio_sauna.png" alt="Sauna y descanso" class="tarjeta-img">
-        <span class="tarjeta-categoria">Sauna</span>
-        <h3>Sauna y descanso</h3>
-        <p class="tarjeta-desc">Sauna seguido de una sesión de relajación.</p>
-        <div class="tarjeta-meta"><span>45 min</span><span>$110 mxn</span></div>
-        <div class="tarjeta-acciones">
-          <a href="servicio.html" class="btn">Ver más</a>
-          <a href="reserva.html" class="btn btn-outline">Reservar</a>
-        </div>
-      </article>
+    <div class="contenedor">
+      <p class="form-mensaje" id="estado-busqueda" role="status" hidden></p>
+      <div class="rejilla-busqueda" id="rejilla-busqueda"></div>
     </div>
   </main>
 
@@ -217,5 +67,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/buscar-servicios.js"></script>
 </body>
 </html>
