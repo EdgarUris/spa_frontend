@@ -17,6 +17,7 @@ async function cargarServicios() {
     const servicios = await ServicioService.obtenerTodos();
 
     if (!Array.isArray(servicios) || servicios.length === 0) {
+      rejilla.innerHTML = '';
       mostrarEstado(estado, 'Aún no hay servicios registrados en el catálogo.', false);
       return;
     }
@@ -28,6 +29,7 @@ async function cargarServicios() {
       rejilla.appendChild(crearTarjetaServicio(servicio));
     });
   } catch (error) {
+    rejilla.innerHTML = '';
     mostrarEstado(estado, error.message || 'No se pudieron cargar los servicios.', true);
   }
 }

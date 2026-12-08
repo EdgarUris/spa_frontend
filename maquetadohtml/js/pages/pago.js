@@ -9,33 +9,28 @@ import * as templates from '../templates.js';
  *  pago.js — Controlador de pago.html
  * ============================================================
  * - Renderiza la tarjeta resumen con los datos que dejó reserva.js
- *   (sessionStorage.reservaActual). Si no hay borrador pero sí
- *   ?idCita=, busca la cita en GET /citas/mine.
- * - Si la cita aún no existe (sin idCita), la crea con los datos
- *   de la reserva antes de pagar.
- * - Pago en efectivo: selecciona el método y "Confirmar" llama a
- *   PagoService.pagarCita(idCita, idMetodoPago).
+ *   (sessionStorage.reservaActual). Al llegar desde Mis reservaciones
+ *   (botón Pagar) no hay borrador: busca la cita en GET /citas/mine.
+ *   Si el borrador es de otra cita (idCita distinto al de la URL),
+ *   se descarta para no mezclar reservas.
+ * - Pago en efectivo: selecciona el método y "Confirmar" llama UNA
+ *   sola vez a PagoService.pagarCita(idCita, ID_METODO_EFECTIVO).
+ *   Sin reintentos con otros métodos (riesgo de pago duplicado).
  *   PayPal queda intacto, sin funcionalidad, para después.
  * - Éxito: limpia el borrador y va a mis-reservaciones.html.
- * - Error: muestra el mensaje y devuelve a reserva.html.
+ * - Error al pagar: muestra el mensaje y se queda en esta página
+ *   para reintentar sobre la MISMA cita (no regresa a reserva,
+ *   eso duplicaba la reservación). La redirección a reserva solo
+ *   aplica a errores de carga (sin sesión o sin datos de la cita).
  */
 
 // Verificado contra la API real: idMetodoPago 1 = "Efectivo".
-// Si en el futuro la API expone el catálogo de métodos, ese id se
-// autodetecta por nombre y este respaldo queda como último recurso.
-const ID_METODO_EFECTIVO_POR_DEFECTO = 1;
-const ENDPOINTS_METODOS_PAGO = [
-  '/metodos-pago',
-  '/pagos/metodos',
-  '/pagos/metodos-pago',
-  '/metodo-pago',
-  '/pago/metodos'
-];
+// La API no expone catálogo de métodos de pago.
+const ID_METODO_EFECTIVO = 1;
 
 const estado = {
   borrador: null,
   idCita: null,
-  metodoEfectivo: null,
   metodoSeleccionado: false,
   procesando: false,
   redirigiendo: false
@@ -79,9 +74,19 @@ async function iniciar() {
   }
 
   estado.borrador = leerBorrador();
+
+  // Si llegamos con ?idCita= (p. ej. botón Pagar en Mis reservaciones)
+  // y el borrador es de otra cita, se descarta: mandarían datos distintos
+  // a los de la cita que se va a pagar.
+  const idCitaUrl = new URLSearchParams(window.location.search).get('idCita');
+  if (idCitaUrl && estado.borrador
+      && String(estado.borrador.idCita ?? '') !== String(idCitaUrl)) {
+    estado.borrador = null;
+  }
+
   estado.idCita = obtenerIdCita(estado.borrador);
 
-  // Sin borrador en sessionStorage, buscamos la cita por su id.
+  // Sin borrador válido, buscamos la cita por su id (flujo "Pagar").
   if (!estado.idCita || !tieneDatosParaTarjeta(estado.borrador)) {
     estado.borrador = await buscarCitaPorId(estado.idCita) || estado.borrador;
     estado.idCita = obtenerIdCita(estado.borrador) || estado.idCita;
@@ -95,8 +100,6 @@ async function iniciar() {
 
   renderizarTarjeta(estado.borrador);
   renderizarDatosCliente();
-  // En segundo plano: si la API trae catálogo, resolvemos el id real.
-  estado.metodoEfectivoPromise = descubrirIdMetodoEfectivo();
 }
 
 async function confirmarPagoEfectivo() {
@@ -112,11 +115,14 @@ async function confirmarPagoEfectivo() {
   mostrarEstado('Procesando tu pago en efectivo...', false);
 
   try {
-    // Si la cita todavía no se creó, se crea con los datos de la reserva.
-    estado.idCita = await asegurarCita();
+    if (estado.idCita == null) {
+      throw new Error('No encontramos los datos de tu reservación.');
+    }
 
-    const idMetodoPago = await resolverIdMetodoEfectivo();
-    await pagarConId(idMetodoPago);
+    // Un solo intento, sin reintentos con otros métodos: si el pago
+    // llegó a crearse pero la respuesta se perdió, reintentar podría
+    // duplicarlo. Ante error se queda aquí para reintentar a mano.
+    await PagoService.pagarCita(estado.idCita, ID_METODO_EFECTIVO);
 
     sessionStorage.removeItem('reservaActual');
     localStorage.removeItem('idCita');
@@ -130,92 +136,7 @@ async function confirmarPagoEfectivo() {
     deshabilitarBotones(false);
     estado.procesando = false;
     mostrarEstado(error.message || 'No se pudo procesar el pago.', true);
-    redirigirAReserva();
   }
-}
-
-/** Crea la cita si falta; normaliza y devuelve el idCita. */
-async function asegurarCita() {
-  if (estado.idCita != null) return estado.idCita;
-
-  const datos = estado.borrador;
-  if (!datos?.idServicio || !datos?.idTerapeuta || !datos?.idSala
-      || !datos?.fechaHoraInicio || !datos?.fechaHoraFin) {
-    throw new Error('Faltan datos de la reservación para crear la cita.');
-  }
-
-  const respuesta = await CitaService.crearCita({
-    idServicio: Number(datos.idServicio),
-    idTerapeuta: Number(datos.idTerapeuta),
-    idSala: Number(datos.idSala),
-    fechaHoraInicio: datos.fechaHoraInicio,
-    fechaHoraFin: datos.fechaHoraFin
-  });
-
-  if (respuesta?.idCita == null) {
-    throw new Error('No se pudo obtener el folio de la reservación.');
-  }
-
-  estado.idCita = respuesta.idCita;
-  estado.borrador = { ...datos, ...respuesta };
-  sessionStorage.setItem('reservaActual', JSON.stringify(estado.borrador));
-  localStorage.setItem('idCita', String(respuesta.idCita));
-  renderizarTarjeta(estado.borrador);
-
-  return estado.idCita;
-}
-
-/**
- * Paga con el método de efectivo. Si el id por defecto no existe en BD
- * (el backend lo dice en el mensaje) y no venía del catálogo, prueba
- * el otro candidato habitual una sola vez.
- */
-async function pagarConId(idMetodoPago) {
-  try {
-    await PagoService.pagarCita(estado.idCita, idMetodoPago);
-  } catch (error) {
-    const mensaje = error.message || '';
-    const veniaDelCatalogo = Number(estado.metodoEfectivo) === Number(idMetodoPago);
-    const pareceErrorDeMetodo = /m[eé]todo|no existe|no encontr/i.test(mensaje);
-
-    if (veniaDelCatalogo || !pareceErrorDeMetodo) throw error;
-
-    const alternativo = Number(idMetodoPago) === 2 ? 1 : 2;
-    await PagoService.pagarCita(estado.idCita, alternativo);
-  }
-}
-
-async function resolverIdMetodoEfectivo() {
-  const descubierto = estado.metodoEfectivo
-    ?? await estado.metodoEfectivoPromise?.catch(() => null);
-  estado.metodoEfectivo = descubierto;
-  return descubierto ?? ID_METODO_EFECTIVO_POR_DEFECTO;
-}
-
-/** Busca el catálogo de métodos y devuelve el id cuyo nombre es efectivo. */
-async function descubrirIdMetodoEfectivo() {
-  for (const endpoint of ENDPOINTS_METODOS_PAGO) {
-    try {
-      const data = await request(endpoint);
-      const lista = normalizarListaMetodos(data);
-      const efectivo = lista.find((metodo) => /efectivo/i.test(
-        String(metodo.nombre || metodo.metodo || metodo.descripcion || metodo.tipo || '')
-      ));
-      const id = efectivo?.idMetodoPago ?? efectivo?.idMetodo ?? efectivo?.id;
-      if (id != null) return id;
-    } catch {
-      // Ese endpoint no existe o falló: se sigue con el respaldo.
-    }
-  }
-  return null;
-}
-
-function normalizarListaMetodos(data) {
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data?.metodos)) return data.metodos;
-  if (Array.isArray(data?.contenido)) return data.contenido;
-  if (Array.isArray(data?.data)) return data.data;
-  return [];
 }
 
 async function buscarCitaPorId(idCita) {
@@ -295,7 +216,8 @@ function leerBorrador() {
 
 function obtenerIdCita(borrador) {
   const params = new URLSearchParams(window.location.search);
-  return params.get('idCita') || borrador?.idCita || localStorage.getItem('idCita');
+  // Sin respaldo en localStorage: un idCita viejo mezclaría reservas.
+  return params.get('idCita') || borrador?.idCita || null;
 }
 
 function tieneDatosParaTarjeta(reserva) {
@@ -308,16 +230,17 @@ function deshabilitarBotones(deshabilitar) {
 }
 
 /**
- * Ante cualquier error: se muestra el mensaje y, tras unos segundos
- * para que se alcance a leer, se regresa a reserva.html.
+ * Solo para errores de carga (sin sesión o sin datos de la cita):
+ * se muestra el mensaje y, tras unos segundos para que se alcance
+ * a leer, se regresa a reserva.html. Los errores AL PAGAR no usan
+ * esta ruta: se quedan en pago para reintentar la misma cita.
  */
 function redirigirAReserva() {
   if (estado.redirigiendo) return;
   estado.redirigiendo = true;
 
   const idServicio = estado.borrador?.idServicio
-    || estado.borrador?.servicio?.idServicio
-    || localStorage.getItem('idServicio');
+    || estado.borrador?.servicio?.idServicio;
   const destino = idServicio
     ? `reserva.html?idServicio=${encodeURIComponent(idServicio)}`
     : 'reserva.html';
