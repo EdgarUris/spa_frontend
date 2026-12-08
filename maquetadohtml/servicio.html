@@ -43,17 +43,19 @@
   </header>
 
   <main class="servicio">
-    <!-- espacio reservado para la foto del servicio de la api -->
-    <div class="servicio-foto">
-      <!-- <img src="img/img_servicio_trat_facial.png" alt="Tratamiento facial"> -->
-      <span>Espacio para la foto del servicio</span>
+    <div class="contenedor">
+      <p class="form-mensaje" id="estado-servicio" role="status" hidden></p>
     </div>
 
-    <div class="cinta">Tratamientos faciales</div>
+    <div class="servicio-foto" id="servicio-foto">
+      <img src="img/img_servicio_trat_facial.png" alt="Tratamiento del spa" id="servicio-img">
+    </div>
+
+    <div class="cinta" id="servicio-categoria">Tratamientos faciales</div>
 
     <section class="servicio-contenido">
-      <h1 class="servicio-titulo">Mascarilla facial</h1>
-      <p class="servicio-desc">
+      <h1 class="servicio-titulo" id="servicio-titulo">Mascarilla facial</h1>
+      <p class="servicio-desc" id="servicio-desc">
         Tratamiento facial de limpieza e hidratación profunda. Ayuda a renovar la
         piel, devolverle su luminosidad y dejar una sensación de frescura y
         relax durante todo el momento.
@@ -62,25 +64,23 @@
       <div class="servicio-meta">
         <div class="meta-item">
           <strong>Duración aprox.</strong>
-          <span>60 minutos</span>
+          <span id="servicio-duracion">60 minutos</span>
         </div>
         <div class="meta-item">
           <strong>Costo</strong>
-          <span>$100 mxn</span>
+          <span id="servicio-precio">$100 mxn</span>
         </div>
       </div>
     </section>
 
     <div class="cta-wrap">
-      <a href="#proceso-reserva" class="btn-grande">Reservar este servicio</a>
+      <a href="#proceso-reserva" class="btn-grande" id="btn-ir-reserva">Reservar este servicio</a>
     </div>
 
     <div class="cinta" id="proceso-reserva">Proceso de reserva</div>
 
     <div class="reserva-nueva">
-      <!--separe la reserva en pasos para no poner el servicio-->
-      <!--admito que le copié a un spa random de españa pero es un mejor flujo que el actual-->
-      <!-- paso 1: horario (mes, dias y horas, como en el ejemplo) -->
+      <!-- paso 1: horario (mes, dias y horas) -->
       <section class="paso">
         <div class="contenedor">
           <h2 class="paso-titulo">Paso 1. Elige la fecha de tu cita</h2>
@@ -360,5 +360,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/servicio.js"></script>
 </body>
 </html>

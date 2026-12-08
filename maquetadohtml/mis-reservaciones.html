@@ -46,41 +46,21 @@
     <div class="cinta">Mis reservaciones</div>
 
     <div class="contenedor">
-      <h2 class="subtitulo subtitulo-izq">Servicios pendientes</h2>
+      <p class="form-mensaje" id="estado-reservaciones" role="status" hidden></p>
 
-      <!-- plantilla con datos -->
-      <div class="reserva-card reserva-amplia">
-        <div class="fecha-badge">DOM<br>11</div>
-        <div class="reserva-tipo">
-          <strong>Tratamientos faciales</strong>
-          Mascarilla
-        </div>
-        <div class="reserva-info">
-          cuarto 3<br>
-          9:00am - 10:30am<br>
-          $100 mx<br>
-          60min
-        </div>
-        <div class="reserva-side">
-          <p class="estado">Estado<br>Confirmada</p>
-          <button type="button" class="btn-cancelar">Cancelar</button>
-        </div>
-      </div>
+      <h2 class="subtitulo subtitulo-izq">Servicios pendientes</h2>
+      <div id="lista-pendientes"></div>
 
       <hr class="divisor">
 
-      <details class="desplegable">
+      <details class="desplegable" id="detalle-completados">
         <summary>Servicios completados</summary>
-        <div class="contenido">
-          supongo que aqui irá el historial de servicios completados
-        </div>
+        <div class="contenido" id="lista-completados"></div>
       </details>
 
-      <details class="desplegable">
+      <details class="desplegable" id="detalle-cancelados">
         <summary>Servicios cancelados</summary>
-        <div class="contenido">
-          aqui deben ir los servicios cancelados
-        </div>
+        <div class="contenido" id="lista-cancelados"></div>
       </details>
     </div>
   </main>
@@ -90,5 +70,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/mis-reservaciones.js"></script>
 </body>
 </html>

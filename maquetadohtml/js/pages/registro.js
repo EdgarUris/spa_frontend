@@ -1,13 +1,11 @@
-import UsuarioService from '../../services/UsuarioService.js';
+import UsuarioService from '../../../services/UsuarioService.js';
 
 /**
  * ============================================================
  *  registro.js — Controlador de registro.html
  * ============================================================
- * Envía el formulario a la API con UsuarioService y, si el alta
- * es correcta, redirige al index.html.
- *
- * El endpoint POST /api/usuario espera { username, email, password }.
+ *  Envía el formulario a la API con UsuarioService y, si el alta
+ *  es correcta, guarda usuarioId y redirige a inicio-sesion.html.
  */
 
 // Referencias a elementos del DOM

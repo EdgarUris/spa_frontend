@@ -90,7 +90,7 @@ function crearTarjetaServicio(servicio) {
   const enlace = document.createElement('a');
   enlace.className = 'btn';
   const idParam = encodeURIComponent(servicio.idServicio ?? '');
-  enlace.href = idParam ? `detalle-servicio.html?id=${idParam}` : 'buscar-servicios.html';
+  enlace.href = idParam ? `servicio.html?id=${idParam}` : 'buscar-servicios.html';
   enlace.textContent = 'Ver Más';
 
   body.append(desc, enlace);

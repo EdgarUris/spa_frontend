@@ -45,29 +45,30 @@
   <main class="perfil">
     <div class="cinta">Mi perfil</div>
 
+    <div class="contenedor">
+      <p class="form-mensaje" id="estado-perfil" role="status" hidden></p>
+    </div>
+
     <section class="perfil-cabecera">
-      <!-- espacio del avatar; aqui se puede cambiar por <img> -->
-       <!--POR CIERTO el perfil avatar no se si consideremos una foto de perfil
-       pero no se si lo ocupemos, lo podemos borrar noma-->
-      <div class="perfil-avatar">:D</div>
-      <h1 class="perfil-nombre">ClienteBonito</h1>
-      <p class="perfil-usuario">@clientebonito</p>
+      <div class="perfil-avatar" id="perfil-avatar">:D</div>
+      <h1 class="perfil-nombre" id="perfil-nombre">Cargando...</h1>
+      <p class="perfil-usuario" id="perfil-usuario">@usuario</p>
     </section>
 
     <section class="perfil-contenido">
       <h2 class="perfil-titulo">Mis datos</h2>
 
-      <div class="dato-card">
-        Nombre: Cliente Bonito<br>
-        Correo: clientebonito@gmail.com<br>
-        Teléfono: 6442 67 6869<br>
+      <div class="dato-card" id="perfil-datos">
+        Nombre: -<br>
+        Correo: -<br>
+        Registro: -
       </div>
 
       <h2 class="perfil-titulo">Mi cuenta</h2>
       <div class="perfil-acciones">
-        <a href="#" class="btn-grande">Editar mis datos</a>
-        <a href="mis-reservaciones.html" class="btn btn-outline">Mis reservaciones</a>
-        <a href="index.html" class="btn btn-outline">Cerrar sesión</a>
+        <a href="mis-reservaciones.html" class="btn-grande">Mis reservaciones</a>
+        <a href="buscar-servicios.html" class="btn btn-outline">Explorar servicios</a>
+        <a href="index.html" class="btn btn-outline" id="btn-cerrar-sesion">Cerrar sesión</a>
       </div>
     </section>
   </main>
@@ -77,5 +78,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/mi-perfil.js"></script>
 </body>
 </html>

@@ -1,0 +1,198 @@
+import CitaService from '../../../services/CitaService.js';
+
+const DIAS_CORTOS = ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'];
+
+document.addEventListener('DOMContentLoaded', () => {
+  cargarMisReservaciones();
+});
+
+async function cargarMisReservaciones() {
+  const estadoEl = document.getElementById('estado-reservaciones');
+  const contPendientes = document.getElementById('lista-pendientes');
+  const contCompletados = document.getElementById('lista-completados');
+  const contCancelados = document.getElementById('lista-cancelados');
+
+  if (!localStorage.getItem('token')) {
+    mostrarEstado(estadoEl, 'Inicia sesión para consultar tus reservaciones.', true);
+    if (contPendientes) {
+      contPendientes.innerHTML = '<p class="form-mensaje">No hay sesión activa. <a href="inicio-sesion.html">Ir a iniciar sesión</a></p>';
+    }
+    return;
+  }
+
+  mostrarEstado(estadoEl, 'Cargando tus reservaciones...', false);
+
+  try {
+    const citas = await CitaService.obtenerMisCitas();
+    const lista = Array.isArray(citas) ? citas : [];
+
+    ocultarEstado(estadoEl);
+    renderizarSecciones(lista, { contPendientes, contCompletados, contCancelados });
+  } catch (error) {
+    mostrarEstado(
+      estadoEl,
+      error.message || 'No se pudieron cargar tus reservaciones.',
+      true
+    );
+  }
+}
+
+function renderizarSecciones(citas, { contPendientes, contCompletados, contCancelados }) {
+  const pendientes = [];
+  const completados = [];
+  const cancelados = [];
+
+  for (const cita of citas) {
+    const estado = String(cita.estado || '').toUpperCase();
+    if (estado === 'CANCELADA') {
+      cancelados.push(cita);
+    } else if (estado === 'COMPLETADA') {
+      completados.push(cita);
+    } else {
+      pendientes.push(cita);
+    }
+  }
+
+  if (contPendientes) {
+    contPendientes.innerHTML = '';
+    if (pendientes.length === 0) {
+      contPendientes.innerHTML = '<p class="form-mensaje">No tienes reservaciones pendientes o confirmadas.</p>';
+    } else {
+      pendientes.forEach((cita) => contPendientes.append(crearTarjetaCita(cita, true)));
+    }
+  }
+
+  if (contCompletados) {
+    contCompletados.innerHTML = '';
+    if (completados.length === 0) {
+      contCompletados.innerHTML = '<p class="form-mensaje">No tienes servicios completados aún.</p>';
+    } else {
+      completados.forEach((cita) => contCompletados.append(crearTarjetaCita(cita, false)));
+    }
+  }
+
+  if (contCancelados) {
+    contCancelados.innerHTML = '';
+    if (cancelados.length === 0) {
+      contCancelados.innerHTML = '<p class="form-mensaje">No tienes servicios cancelados.</p>';
+    } else {
+      cancelados.forEach((cita) => contCancelados.append(crearTarjetaCita(cita, false)));
+    }
+  }
+}
+
+function crearTarjetaCita(cita, puedeCancelar) {
+  const card = document.createElement('div');
+  card.className = 'reserva-card reserva-amplia';
+
+  const inicio = cita.fechaHoraInicio ? new Date(cita.fechaHoraInicio) : null;
+  const fin = cita.fechaHoraFin ? new Date(cita.fechaHoraFin) : null;
+
+  const badge = document.createElement('div');
+  badge.className = 'fecha-badge';
+  if (inicio && !Number.isNaN(inicio.getTime())) {
+    const diaTexto = DIAS_CORTOS[inicio.getDay()];
+    const diaNum = String(inicio.getDate()).padStart(2, '0');
+    badge.innerHTML = `${diaTexto}<br>${diaNum}`;
+  } else {
+    badge.innerHTML = '--<br>--';
+  }
+
+  const tipo = document.createElement('div');
+  tipo.className = 'reserva-tipo';
+  const strong = document.createElement('strong');
+  strong.textContent = cita.categoriaServicio || 'Servicio';
+  tipo.append(strong, document.createTextNode(cita.nombreServicio || 'Tratamiento'));
+
+  const info = document.createElement('div');
+  info.className = 'reserva-info';
+
+  const salaTexto = cita.numeroSala ? `cuarto ${cita.numeroSala}` : 'Sala asignada';
+  const rangoHora = formatearRangoHora(inicio, fin);
+  const precioTexto = cita.precioTotal != null ? `$${cita.precioTotal} mx` : '';
+  const duracionTexto = cita.duracion != null ? `${cita.duracion}min` : '';
+
+  const lineasInfo = [salaTexto, rangoHora, precioTexto, duracionTexto].filter(Boolean);
+  lineasInfo.forEach((linea, idx) => {
+    if (idx > 0) info.append(document.createElement('br'));
+    info.append(document.createTextNode(linea));
+  });
+
+  const side = document.createElement('div');
+  side.className = 'reserva-side';
+
+  const estadoP = document.createElement('p');
+  estadoP.className = 'estado';
+  estadoP.innerHTML = `Estado<br>${formatearEstado(cita.estado)}`;
+  side.append(estadoP);
+
+  if (puedeCancelar && cita.idCita != null) {
+    const btnCancelar = document.createElement('button');
+    btnCancelar.type = 'button';
+    btnCancelar.className = 'btn-cancelar';
+    btnCancelar.textContent = 'Cancelar';
+
+    btnCancelar.addEventListener('click', async () => {
+      await manejarCancelacion(cita.idCita, btnCancelar);
+    });
+
+    side.append(btnCancelar);
+  }
+
+  card.append(badge, tipo, info, side);
+  return card;
+}
+
+async function manejarCancelacion(idCita, boton) {
+  const estadoEl = document.getElementById('estado-reservaciones');
+  boton.disabled = true;
+  mostrarEstado(estadoEl, 'Cancelando reservación...', false);
+
+  try {
+    await CitaService.cancelarCita(idCita);
+    await cargarMisReservaciones();
+    mostrarEstado(estadoEl, 'Reservación cancelada.', false);
+  } catch (error) {
+    boton.disabled = false;
+    mostrarEstado(
+      estadoEl,
+      error.message || 'No se pudo cancelar la reservación.',
+      true
+    );
+  }
+}
+
+function formatearRangoHora(inicio, fin) {
+  if (!inicio || Number.isNaN(inicio.getTime())) return '';
+  const hInicio = formatearHora12(inicio);
+  if (!fin || Number.isNaN(fin.getTime())) return hInicio;
+  return `${hInicio} - ${formatearHora12(fin)}`;
+}
+
+function formatearHora12(fecha) {
+  let horas = fecha.getHours();
+  const minutos = String(fecha.getMinutes()).padStart(2, '0');
+  const sufijo = horas >= 12 ? 'pm' : 'am';
+  if (horas === 0) horas = 12;
+  else if (horas > 12) horas -= 12;
+  return `${horas}:${minutos}${sufijo}`;
+}
+
+function formatearEstado(estado) {
+  const limpio = String(estado || 'PENDIENTE').replaceAll('_', ' ').toLowerCase();
+  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+}
+
+function mostrarEstado(el, texto, esError) {
+  if (!el) return;
+  el.textContent = texto;
+  el.classList.toggle('error', Boolean(esError));
+  el.hidden = false;
+}
+
+function ocultarEstado(el) {
+  if (!el) return;
+  el.textContent = '';
+  el.classList.remove('error');
+  el.hidden = true;
+}
