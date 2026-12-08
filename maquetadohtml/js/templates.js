@@ -22,6 +22,17 @@ export function escaparHtml(valor) {
 }
 
 /**
+ * Botón de sesión del header: Registrarse si no hay sesión,
+ * Mi perfil si el usuario ya inició sesión. Va dentro del slot
+ * #header-auth del topbar (ver js/core/header.js).
+ */
+export function botonAuthHeaderTemplate(autenticado) {
+  return autenticado
+    ? '<a href="mi-perfil.html" class="btn btn-header-auth">Mi perfil</a>'
+    : '<a href="registro.html" class="btn btn-header-auth">Registrarse</a>';
+}
+
+/**
  * Tarjeta de servicio reutilizable (catálogo / resultados de búsqueda).
  */
 export function tarjetaServicioTemplate(servicio, opciones = {}) {

@@ -1,42 +1,10 @@
-import AuthService from '../../../services/AuthService.js';
 import ServicioService from '../../../services/ServicioService.js';
 
 const IMAGEN_POR_DEFECTO = 'img/img_servicio_trat_facial.png';
 
 document.addEventListener('DOMContentLoaded', () => {
-  configurarMenuSesion();
   cargarServicios();
 });
-
-function configurarMenuSesion() {
-  const itemSesion = document.getElementById('menu-sesion-item');
-  if (!itemSesion) return;
-
-  itemSesion.innerHTML = '';
-
-  if (AuthService.isAuthenticated()) {
-    const usuario = AuthService.getUser();
-    const span = document.createElement('span');
-    span.className = 'menu-usuario';
-    span.textContent = usuario ? `Hola, ${usuario}` : 'Sesión activa';
-
-    const btnLogout = document.createElement('button');
-    btnLogout.type = 'button';
-    btnLogout.className = 'btn-salir';
-    btnLogout.textContent = 'Cerrar sesión';
-    btnLogout.addEventListener('click', () => {
-      AuthService.logout();
-      window.location.href = 'inicio-sesion.html';
-    });
-
-    itemSesion.append(span, btnLogout);
-  } else {
-    const enlaceLogin = document.createElement('a');
-    enlaceLogin.href = 'inicio-sesion.html';
-    enlaceLogin.textContent = 'Iniciar sesión';
-    itemSesion.appendChild(enlaceLogin);
-  }
-}
 
 async function cargarServicios() {
   const rejilla = document.getElementById('rejilla-servicios');

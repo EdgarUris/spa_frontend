@@ -115,8 +115,25 @@ h1, h2, h3 {
   object-fit: contain;
 }
 
-.topbar-spacer {
-  width: 38px;
+/* slot del boton de sesion en el header (js/core/header.js) */
+.topbar-auth {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 38px;
+}
+
+.btn-header-auth {
+  padding: 8px 14px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 375px) {
+  .btn-header-auth {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
 }
 
 /* menu desplegable superior */
