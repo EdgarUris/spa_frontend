@@ -12,7 +12,7 @@ async function cargarDetalleServicio() {
   const idParam = params.get('id')?.trim();
 
   if (!idParam) {
-    mostrarEstado(estado, 'No se especificó un servicio. Mostrando vista de ejemplo.', false);
+    mostrarServicioNoDisponible(estado, 'No se especificó un servicio. Elige uno desde el catálogo.', false);
     return;
   }
 
@@ -24,23 +24,47 @@ async function cargarDetalleServicio() {
     const servicio = servicios.find((item) => String(item.idServicio) === String(idParam));
 
     if (!servicio) {
-      mostrarEstado(estado, 'No se encontró el servicio solicitado.', true);
+      mostrarServicioNoDisponible(estado, 'No se encontró el servicio solicitado.', true);
       return;
     }
 
     pintarServicio(servicio);
     ocultarEstado(estado);
   } catch (error) {
-    mostrarEstado(estado, error.message || 'No se pudo cargar el detalle del servicio.', true);
+    mostrarServicioNoDisponible(
+      estado, error.message || 'No se pudo cargar el detalle del servicio.', true);
   }
+}
+
+/**
+ * Sin servicio válido no se deja contenido de ejemplo: se limpia el
+ * detalle y el botón lleva al catálogo, nunca a una reserva sin id.
+ */
+function mostrarServicioNoDisponible(estadoEl, texto, esError) {
+  const porId = (id) => document.getElementById(id);
+
+  if (porId('servicio-categoria')) porId('servicio-categoria').textContent = 'Nuestro catálogo';
+  if (porId('servicio-titulo')) porId('servicio-titulo').textContent = 'Servicio no disponible';
+  if (porId('servicio-desc')) {
+    porId('servicio-desc').textContent = 'Elige un servicio desde el catálogo para ver su detalle y reservar.';
+  }
+  if (porId('servicio-duracion')) porId('servicio-duracion').textContent = '-';
+  if (porId('servicio-precio')) porId('servicio-precio').textContent = '-';
+
+  const boton = porId('btn-ir-reserva');
+  if (boton) {
+    boton.href = 'buscar-servicios.html';
+    boton.textContent = 'Ver servicios';
+  }
+
+  mostrarEstado(estadoEl, texto, esError);
 }
 
 function pintarServicio(servicio) {
   const idServicio = servicio.idServicio;
   const hrefReserva = `reserva.html?idServicio=${encodeURIComponent(idServicio ?? '')}`;
 
-  // La reserva lee el id del query param o de localStorage.
-  localStorage.setItem('idServicio', String(idServicio ?? ''));
+  // La reserva lee el id solo del query param (?idServicio=).
   document.getElementById('btn-ir-reserva')?.setAttribute('href', hrefReserva);
 
   const categoriaEl = document.getElementById('servicio-categoria');

@@ -1,4 +1,5 @@
 import CitaService from '../../../services/CitaService.js';
+import PagoService from '../../../services/PagoService.js';
 import { modalConfirmacionTemplate } from '../templates.js';
 
 const DIAS_CORTOS = ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'];
@@ -32,8 +33,19 @@ async function cargarMisReservaciones() {
     const citas = await CitaService.obtenerMisCitas();
     const lista = Array.isArray(citas) ? citas : [];
 
+    // Para distinguir pendientes pagadas de las que aún se pueden pagar.
+    // Si este apoyo falla, las tarjetas se muestran como sin pagar.
+    let idsPagados = new Set();
+    try {
+      const pagos = await PagoService.verMisPagos();
+      idsPagados = new Set(
+        (Array.isArray(pagos) ? pagos : []).map((pago) => String(pago.idCita)));
+    } catch {
+      idsPagados = new Set();
+    }
+
     ocultarEstado(estadoEl);
-    renderizarSecciones(lista, { contPendientes, contCompletados, contCancelados });
+    renderizarSecciones(lista, { contPendientes, contCompletados, contCancelados, idsPagados });
   } catch (error) {
     mostrarEstado(
       estadoEl,
@@ -43,7 +55,7 @@ async function cargarMisReservaciones() {
   }
 }
 
-function renderizarSecciones(citas, { contPendientes, contCompletados, contCancelados }) {
+function renderizarSecciones(citas, { contPendientes, contCompletados, contCancelados, idsPagados = new Set() }) {
   const pendientes = [];
   const completados = [];
   const cancelados = [];
@@ -64,7 +76,8 @@ function renderizarSecciones(citas, { contPendientes, contCompletados, contCance
     if (pendientes.length === 0) {
       contPendientes.innerHTML = '<p class="form-mensaje">No tienes reservaciones pendientes o confirmadas.</p>';
     } else {
-      pendientes.forEach((cita) => contPendientes.append(crearTarjetaCita(cita, true)));
+      pendientes.forEach((cita) => contPendientes.append(
+        crearTarjetaCita(cita, true, idsPagados.has(String(cita.idCita)))));
     }
   }
 
@@ -73,7 +86,8 @@ function renderizarSecciones(citas, { contPendientes, contCompletados, contCance
     if (completados.length === 0) {
       contCompletados.innerHTML = '<p class="form-mensaje">No tienes servicios completados aún.</p>';
     } else {
-      completados.forEach((cita) => contCompletados.append(crearTarjetaCita(cita, false)));
+      completados.forEach((cita) => contCompletados.append(
+        crearTarjetaCita(cita, false, idsPagados.has(String(cita.idCita)))));
     }
   }
 
@@ -82,12 +96,13 @@ function renderizarSecciones(citas, { contPendientes, contCompletados, contCance
     if (cancelados.length === 0) {
       contCancelados.innerHTML = '<p class="form-mensaje">No tienes servicios cancelados.</p>';
     } else {
-      cancelados.forEach((cita) => contCancelados.append(crearTarjetaCita(cita, false)));
+      cancelados.forEach((cita) => contCancelados.append(
+        crearTarjetaCita(cita, false, idsPagados.has(String(cita.idCita)))));
     }
   }
 }
 
-function crearTarjetaCita(cita, puedeCancelar) {
+function crearTarjetaCita(cita, puedeCancelar, pagada = false) {
   const card = document.createElement('div');
   card.className = 'reserva-card reserva-amplia';
 
@@ -117,8 +132,9 @@ function crearTarjetaCita(cita, puedeCancelar) {
   const rangoHora = formatearRangoHora(inicio, fin);
   const precioTexto = cita.precioTotal != null ? `$${cita.precioTotal} mx` : '';
   const duracionTexto = cita.duracion != null ? `${cita.duracion}min` : '';
+  const pagoTexto = pagada ? 'Pagado' : 'Sin pagar';
 
-  const lineasInfo = [salaTexto, rangoHora, precioTexto, duracionTexto].filter(Boolean);
+  const lineasInfo = [salaTexto, rangoHora, precioTexto, duracionTexto, pagoTexto].filter(Boolean);
   lineasInfo.forEach((linea, idx) => {
     if (idx > 0) info.append(document.createElement('br'));
     info.append(document.createTextNode(linea));
@@ -133,6 +149,22 @@ function crearTarjetaCita(cita, puedeCancelar) {
   side.append(estadoP);
 
   if (puedeCancelar && cita.idCita != null) {
+    // Pendiente sin pagar: se puede pagar ahora (pago.html reconstruye
+    // la tarjeta desde /citas/mine, no necesita el borrador de reserva).
+    if (!pagada) {
+      const btnPagar = document.createElement('button');
+      btnPagar.type = 'button';
+      btnPagar.className = 'btn-ir-pagar';
+      btnPagar.textContent = 'Pagar';
+
+      btnPagar.addEventListener('click', () => {
+        sessionStorage.removeItem('reservaActual');
+        window.location.href = `pago.html?idCita=${encodeURIComponent(cita.idCita)}`;
+      });
+
+      side.append(btnPagar);
+    }
+
     const btnCancelar = document.createElement('button');
     btnCancelar.type = 'button';
     btnCancelar.className = 'btn-cancelar';

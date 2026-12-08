@@ -788,7 +788,8 @@ button.pago-btn {
   color: #1e2f2f;
 }
 
-.btn-cancelar {
+.btn-cancelar,
+.btn-ir-pagar {
   background: #B85C5C;
   color: #fff;
   border: none;
@@ -801,8 +802,20 @@ button.pago-btn {
   transition: transform .3s ease-in, background-color .3s ease-in;
 }
 
-.btn-cancelar:active {
+.btn-cancelar:active,
+.btn-ir-pagar:active {
   transform: scale(.97);
+}
+
+.btn-cancelar:disabled,
+.btn-ir-pagar:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* pagar es la accion principal: teal, no el rojo de cancelar */
+.btn-ir-pagar {
+  background: var(--highlight);
 }
 
 /* modal de confirmacion (templates.modalConfirmacionTemplate) */

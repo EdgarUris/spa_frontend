@@ -62,6 +62,7 @@ async function iniciar() {
   const idServicio = obtenerIdServicio();
 
   if (!idServicio) {
+    if (elementos.cinta) elementos.cinta.textContent = 'Elige un servicio';
     mostrarEstado('No se indicó un servicio. Elige uno desde el catálogo.', true);
     return;
   }
@@ -78,7 +79,6 @@ async function iniciar() {
     }
 
     pintarServicio(estado.servicio);
-    localStorage.setItem('idServicio', String(estado.servicio.idServicio));
 
     await Promise.all([cargarSucursales(), cargarTerapeutas()]);
     generarDias();
@@ -95,8 +95,10 @@ async function iniciar() {
 }
 
 function obtenerIdServicio() {
+  // Solo del query param: rescatar un id anterior de localStorage
+  // haría reservar el servicio equivocado sin que se note.
   const params = new URLSearchParams(window.location.search);
-  return params.get('idServicio') || params.get('id') || localStorage.getItem('idServicio');
+  return params.get('idServicio') || params.get('id');
 }
 
 function pintarServicio(servicio) {
@@ -406,7 +408,6 @@ async function reservar() {
       terapeuta: estado.terapeuta,
       sala: estado.sala
     }));
-    localStorage.setItem('idCita', String(idCita));
 
     window.location.href = `pago.html?idCita=${encodeURIComponent(idCita)}`;
   } catch (error) {
