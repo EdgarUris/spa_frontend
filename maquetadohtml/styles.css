@@ -789,7 +789,7 @@ button.pago-btn {
 }
 
 .btn-cancelar {
-  background: var(--highlight);
+  background: #B85C5C;
   color: #fff;
   border: none;
   border-radius: 8px;
