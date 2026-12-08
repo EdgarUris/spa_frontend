@@ -43,39 +43,20 @@
   </header>
 
   <main class="reserva">
-    <img src="img/img_servicio_trat_facial.png" alt="Tratamiento facial" class="portada">
-    <div class="cinta">Tratamientos faciales</div>
+    <img src="img/img_servicio_trat_facial.png" alt="Tratamiento del spa" class="portada" id="reserva-portada">
+    <div class="cinta" id="reserva-cinta">Tratamientos faciales</div>
 
-    <!-- pasos 1 y 2 lado a lado en escritorio -->
-    <div class="pasos-columnas">
+    <div class="contenedor">
+      <p class="form-mensaje" id="estado-reserva" role="alert" hidden></p>
+    </div>
+
     <!-- paso 1 -->
     <section class="paso">
       <div class="contenedor">
-        <h2 class="paso-titulo">Paso 1. Seleccione su tratamiento</h2>
+        <h2 class="paso-titulo">Paso 1. Seleccione el local</h2>
 
-        <!-- aqui iria la parte de los fragmentos y el th:each pero aun no tenemos el proeycto en thymeleaf-->
-
-        <div class="grupo-opciones">
-          <input type="radio" name="tratamiento" id="t1" class="radio-input" checked>
-          <label for="t1" class="opcion">
-            <span class="punto"></span>
-            <span class="opcion-nombre">Mascarilla</span>
-            <span class="opcion-meta">$100 mxn<br>60 min</span>
-          </label>
-
-          <input type="radio" name="tratamiento" id="t2" class="radio-input">
-          <label for="t2" class="opcion">
-            <span class="punto"></span>
-            <span class="opcion-nombre">Limpieza profunda</span>
-            <span class="opcion-meta">$100 mxn<br>60 min</span>
-          </label>
-
-          <input type="radio" name="tratamiento" id="t3" class="radio-input">
-          <label for="t3" class="opcion">
-            <span class="punto"></span>
-            <span class="opcion-nombre">Tratamiento toallas calientes</span>
-            <span class="opcion-meta">$100 mxn<br>60 min</span>
-          </label>
+        <div class="grupo-opciones" id="lista-locales">
+          <!-- los locales se cargan desde GET /sucursales -->
         </div>
       </div>
     </section>
@@ -85,60 +66,51 @@
       <div class="contenedor">
         <h2 class="paso-titulo">Paso 2. Seleccione la fecha y hora de su cita</h2>
 
-        <div class="dias">
-          <input type="radio" name="dia" id="d1" class="radio-input">
-          <label for="d1" class="dia">MIE<br>07</label>
-
-          <input type="radio" name="dia" id="d2" class="radio-input" checked>
-          <label for="d2" class="dia">JUE<br>08</label>
-
-          <input type="radio" name="dia" id="d3" class="radio-input">
-          <label for="d3" class="dia">VIE<br>09</label>
+        <div class="dias" id="lista-dias">
+          <!-- los dias se generan desde hoy -->
         </div>
 
         <h3 class="turno-titulo">Matutino</h3>
-        <div class="horarios">
-          <input type="radio" name="hora" id="h1" class="radio-input">
-          <label for="h1" class="slot">9:00am - 10:30am<small>cuarto 1</small></label>
-
-          <input type="radio" name="hora" id="h2" class="radio-input">
-          <label for="h2" class="slot">9:00am - 10:30am<small>cuarto 2</small></label>
-
-          <input type="radio" name="hora" id="h3" class="radio-input">
-          <label for="h3" class="slot">9:00am - 10:30am<small>cuarto 3</small></label>
-
-          <input type="radio" name="hora" id="h4" class="radio-input">
-          <label for="h4" class="slot">12:00pm - 1:30pm<small>cuarto 1</small></label>
+        <div class="horarios" id="horarios-matutino">
+          <!-- horarios segun apertura del local y duracion del servicio -->
         </div>
 
         <h3 class="turno-titulo">Vespertino</h3>
-        <div class="horarios">
-          <input type="radio" name="hora" id="h5" class="radio-input" checked>
-          <label for="h5" class="slot">9:00am - 10:30am<small>cuarto 3</small></label>
-
-          <input type="radio" name="hora" id="h6" class="radio-input">
-          <label for="h6" class="slot">9:00am - 10:30am<small>cuarto 3</small></label>
-
-          <input type="radio" name="hora" id="h7" class="radio-input">
-          <label for="h7" class="slot">9:00am - 10:30am<small>cuarto 2</small></label>
-
-          <input type="radio" name="hora" id="h8" class="radio-input">
-          <label for="h8" class="slot">12:00pm - 1:30pm<small>cuarto 2</small></label>
+        <div class="horarios" id="horarios-vespertino">
+          <!-- horarios segun apertura del local y duracion del servicio -->
         </div>
       </div>
     </section>
-    </div><!-- /pasos-columnas -->
-
-    <hr class="divisor">
 
     <!-- paso 3 -->
     <section class="paso">
       <div class="contenedor">
-        <h2 class="paso-titulo paso-centrado">Paso 3. Pagar y confirmar tu reservación</h2>
+        <h2 class="paso-titulo">Paso 3. Elija a su terapeuta</h2>
+
+        <div class="grupo-opciones" id="lista-terapeutas">
+          <!-- terapeutas del local, segun la especialidad/categoria del servicio -->
+        </div>
       </div>
     </section>
+
+    <!-- paso 4 -->
+    <section class="paso">
+      <div class="contenedor">
+        <h2 class="paso-titulo">Paso 4. Sala asignada</h2>
+        <div class="grupo-opciones" id="lista-salas">
+          <!-- salas activas del local elegido -->
+        </div>
+      </div>
+    </section>
+
+    <div class="contenedor">
+      <div class="cita-card" id="resumen-reserva" hidden>
+        <!-- resumen dinamico de la cita -->
+      </div>
+    </div>
+
     <div class="cta-wrap">
-      <a href="#" class="btn-grande">Pagar y reservar</a>
+      <button type="button" class="btn-grande btn-confirmar" id="btn-reservar">Reservar</button>
     </div>
   </main>
 
@@ -147,5 +119,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/reserva.js"></script>
 </body>
 </html>

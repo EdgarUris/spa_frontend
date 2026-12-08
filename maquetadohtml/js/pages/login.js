@@ -1,8 +1,10 @@
 import AuthService from '../../../services/AuthService.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  const destino = obtenerRedirect();
+
   if (AuthService.isAuthenticated()) {
-    window.location.href = 'index.html';
+    window.location.href = destino;
     return;
   }
 
@@ -34,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       await AuthService.login(username, password);
-      window.location.href = 'index.html';
+      window.location.href = destino;
     } catch (error) {
       mostrarMensaje(mensaje, error.message || 'No se pudo iniciar sesión.', true);
       if (boton) {
@@ -44,6 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+/** Solo permite rutas relativas del frontend para evitar redirecciones externas. */
+function obtenerRedirect() {
+  const destino = new URLSearchParams(window.location.search).get('redirect');
+  return destino && !destino.startsWith('http') && !destino.startsWith('//')
+    ? destino
+    : 'index.html';
+}
 
 function mostrarMensaje(el, texto, esError) {
   if (!el) return;
