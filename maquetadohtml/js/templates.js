@@ -99,14 +99,36 @@ export function slotTemplate(hora, indice, seleccionado = false) {
 }
 
 /**
- * Opción de terapeuta. Si la API expone especialidad se muestra; si no,
- * se muestra la categoría del servicio como referencia.
+ * Especialidades de un terapeuta como lista de textos.
+ * La API las devuelve en `especialidades` como nombres de servicios
+ * (p. ej. "Masaje relajante"); se toleran objetos con nombre si cambian.
+ */
+export function especialidadesDeTerapeuta(terapeuta) {
+  const textos = [];
+  const agregar = (valor) => {
+    if (Array.isArray(valor)) {
+      valor.forEach(agregar);
+    } else if (valor && typeof valor === 'object') {
+      const texto = valor.nombre || valor.nombreEspecialidad || valor.categoria || valor.servicio;
+      if (texto) textos.push(String(texto));
+    } else if (valor) {
+      textos.push(String(valor));
+    }
+  };
+
+  agregar(terapeuta?.especialidades);
+  agregar(terapeuta?.especialidad);
+  return textos;
+}
+
+/**
+ * Opción de terapeuta. Muestra sus especialidades (servicios que ofrece);
+ * si no trae ninguna, se muestra la categoría del servicio como referencia.
  */
 export function opcionTerapeutaTemplate(terapeuta, indice, categoriaServicio = '', seleccionado = false) {
   const id = terapeuta?.idTerapeuta;
   const nombre = escaparHtml(terapeuta?.nombre || `Terapeuta ${indice + 1}`);
-  const especialidad = terapeuta?.especialidad
-    || (Array.isArray(terapeuta?.especialidades) ? terapeuta.especialidades.join(', ') : '')
+  const especialidad = especialidadesDeTerapeuta(terapeuta).join(', ')
     || (categoriaServicio ? `Disponible para ${categoriaServicio}` : '');
   const inicial = nombre.charAt(0).toUpperCase() || 'T';
 
@@ -134,6 +156,51 @@ export function opcionSalaTemplate(sala, indice, seleccionado = false) {
       <span class="opcion-nombre">${numero}</span>
       <span class="opcion-meta">Sala disponible</span>
     </label>`;
+}
+
+/**
+ * Tarjeta de resumen para pago.html (clases .resumen-card existentes).
+ * Acepta el borrador de reserva ({ servicio, sucursal, terapeuta, sala,
+ * fechaHoraInicio, fechaHoraFin }) o una cita de la API ya normalizada
+ * por el controlador con los mismos campos.
+ */
+export function tarjetaPagoTemplate({ servicio, sucursal, terapeuta, sala, fechaHoraInicio, fechaHoraFin }) {
+  const inicio = fechaHoraInicio ? new Date(fechaHoraInicio) : null;
+  const fin = fechaHoraFin ? new Date(fechaHoraFin) : null;
+  const fechaValida = inicio && !Number.isNaN(inicio.getTime());
+
+  const diaTexto = fechaValida ? DIAS_SEMANA[inicio.getDay()] : '--';
+  const diaNum = fechaValida ? String(inicio.getDate()).padStart(2, '0') : '--';
+
+  const rangoHora = fechaValida
+    ? `${formatearHora12(`${String(inicio.getHours()).padStart(2, '0')}:${String(inicio.getMinutes()).padStart(2, '0')}`)}`
+      + (fin && !Number.isNaN(fin.getTime())
+        ? ` - ${formatearHora12(`${String(fin.getHours()).padStart(2, '0')}:${String(fin.getMinutes()).padStart(2, '0')}`)}`
+        : '')
+    : '';
+
+  const precio = servicio?.precio != null ? `$${escaparHtml(servicio.precio)} mxn` : '';
+  const duracion = servicio?.duracion != null ? `${escaparHtml(servicio.duracion)}min` : '';
+  const salaTexto = sala?.numeroSala ? `Sala ${escaparHtml(sala.numeroSala)}` : '';
+
+  const lineasInfo = [
+    escaparHtml(sucursal?.nombre || ''),
+    salaTexto,
+    escaparHtml(rangoHora),
+    precio,
+    duracion
+  ].filter(Boolean);
+
+  return `
+    <div class="resumen-card resumen-amplio">
+      <div class="fecha-badge">${diaTexto}<br>${diaNum}</div>
+      <div class="resumen-tipo">
+        <strong>${escaparHtml(servicio?.categoria || 'Servicio')}</strong>
+        ${escaparHtml(servicio?.nombre || 'Tratamiento')}
+        ${terapeuta?.nombre ? `<br>${escaparHtml(terapeuta.nombre)}` : ''}
+      </div>
+      <div class="resumen-info">${lineasInfo.join('<br>')}</div>
+    </div>`;
 }
 
 /**

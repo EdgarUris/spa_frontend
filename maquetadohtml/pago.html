@@ -44,35 +44,22 @@
   </header>
 
   <main class="pago">
-    <div class="cinta">Tratamientos faciales</div>
+    <div class="cinta" id="pago-cinta">Resumen de tu servicio</div>
 
     <div class="contenedor">
+      <p class="form-mensaje" id="estado-pago" role="alert" hidden></p>
+
       <h2 class="subtitulo">Resumen del servicio</h2>
 
-      <!-- plantilla con datos luego le ponen fragmentos -->
-      <div class="resumen-card resumen-amplio">
-        <div class="fecha-badge">JUE<br>08</div>
-        <div class="resumen-tipo">
-          <strong>Tratamientos faciales</strong>
-          Mascarilla
-        </div>
-        <div class="resumen-info">
-          Cuarto 3<br>
-          9:00am - 10:30am<br>
-          $100 mx<br>
-          60min
-        </div>
-      </div>
+      <!-- la tarjeta resumen se renderiza desde js/pages/pago.js con los datos de reserva.html -->
+      <div id="resumen-pago"></div>
 
       <hr class="divisor">
 
       <div class="pago-columnas">
         <div class="pago-col">
           <h2 class="subtitulo">Datos del cliente</h2>
-          <div class="dato-card">
-            Nombre: nombre<br>
-            Edad: 18
-          </div>
+          <div class="dato-card" id="datos-cliente">Cargando tus datos...</div>
         </div>
 
         <!-- si quieren agregar un metodo de pago agreguen un a y le pueden poner imagen adentro-->
@@ -81,12 +68,12 @@
           <a href="#" class="paypal-btn">
             <img src="img/metodoPaypal.png" alt="Pagar con PayPal">
           </a>
-          <a href="#" class="pago-btn">Pago en efectivo</a>
+          <button type="button" class="pago-btn" id="btn-efectivo" aria-pressed="false">Pago en efectivo</button>
         </div>
       </div>
 
       <div class="cta-wrap">
-        <a href="#" class="btn-grande btn-confirmar">Confirmar</a>
+        <button type="button" class="btn-grande btn-confirmar" id="btn-confirmar-pago" disabled>Confirmar</button>
       </div>
     </div>
   </main>
@@ -96,5 +83,7 @@
     <p>Spa Sewa Ta'a</p>
     <small>© Equipo Azul</small>
   </footer>
+
+  <script type="module" src="js/pages/pago.js"></script>
 </body>
 </html>

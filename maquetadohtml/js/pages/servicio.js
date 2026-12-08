@@ -42,8 +42,6 @@ function pintarServicio(servicio) {
   // La reserva lee el id del query param o de localStorage.
   localStorage.setItem('idServicio', String(idServicio ?? ''));
   document.getElementById('btn-ir-reserva')?.setAttribute('href', hrefReserva);
-  document.querySelectorAll('.terapeuta-horas .cita-card .btn-grande')
-    .forEach((boton) => boton.setAttribute('href', hrefReserva));
 
   const categoriaEl = document.getElementById('servicio-categoria');
   const tituloEl = document.getElementById('servicio-titulo');

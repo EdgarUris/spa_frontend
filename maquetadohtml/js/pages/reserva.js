@@ -132,25 +132,29 @@ async function cargarTerapeutas() {
 }
 
 /**
- * La API actual no expone especialidad en /terapeutas. Si el campo existe
- * se usa; si no, se muestran los terapeutas del local (y se indica la
- * categoría del servicio como referencia).
+ * Terapeutas del local que ofrecen el servicio elegido. La API devuelve
+ * las especialidades como nombres de servicios (p. ej. "Masaje relajante"),
+ * que es la misma relación que valida POST /citas. Si un terapeuta no
+ * trae especialidades, se muestra (el backend validará al reservar).
  */
 function renderizarTerapeutas() {
   if (!elementos.listaTerapeutas) return;
 
+  const nombreServicio = normalizar(estado.servicio?.nombre);
   const categoria = normalizar(estado.servicio?.categoria);
   const terapeutas = estado.terapeutas.filter((terapeuta) => {
     if (estado.sucursal && Number(terapeuta.idSucursal) !== Number(estado.sucursal.idSucursal)) {
       return false;
     }
 
-    const especialidad = terapeuta.especialidad
-      || (Array.isArray(terapeuta.especialidades) ? terapeuta.especialidades.join(', ') : '');
-    if (!especialidad || !categoria) return true;
+    const especialidades = templates.especialidadesDeTerapeuta(terapeuta)
+      .map((texto) => normalizar(texto));
+    if (especialidades.length === 0) return true;
 
-    const clave = normalizar(especialidad);
-    return clave.includes(categoria) || categoria.includes(clave);
+    return especialidades.some((especialidad) =>
+      especialidad === nombreServicio
+      || especialidad === categoria
+      || (nombreServicio && especialidad.includes(nombreServicio)));
   });
 
   elementos.listaTerapeutas.innerHTML = terapeutas.length
@@ -353,8 +357,8 @@ function actualizarResumen() {
     sala: estado.sala,
     fecha: estado.fecha,
     hora: estado.hora,
-    fechaFin: templates.formatearHora12(
-      `${String(fin.getHours()).padStart(2, '0')}:${String(fin.getMinutes()).padStart(2, '0')}`)
+    // Se pasa la hora cruda HH:mm; resumenReservaTemplate la formatea.
+    fechaFin: `${String(fin.getHours()).padStart(2, '0')}:${String(fin.getMinutes()).padStart(2, '0')}`
   });
   elementos.resumen.hidden = false;
 }

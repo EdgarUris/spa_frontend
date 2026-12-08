@@ -383,10 +383,6 @@ h1, h2, h3 {
   margin-bottom: 12px;
 }
 
-.paso-centrado {
-  text-align: center;
-}
-
 /* oculta los inputs de seleccion (todo funciona solo con CSS) */
 .radio-input {
   position: absolute;
@@ -695,6 +691,29 @@ h1, h2, h3 {
 .pago-btn:active {
   box-shadow: 0 2px 10px rgba(66,182,190,.4);
   transform: scale(.99);
+}
+
+/* pago en efectivo como boton: hereda la fuente y se marca al seleccionarlo */
+button.pago-btn {
+  font-family: inherit;
+  width: calc(100% - 28px);
+}
+
+.pago-btn.seleccionado {
+  background: var(--primario);
+  border-color: var(--secundario);
+  box-shadow: 0 2px 8px rgba(98,139,140,.35);
+}
+
+.pago-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+@media (376px <= width) {
+  button.pago-btn {
+    width: 100%;
+  }
 }
 
 /* para la pagina de mis reservaciones */
@@ -1206,30 +1225,9 @@ h1, h2, h3 {
     height: 220px;
   }
 
-  /* reserva escritorio: pasos 1 y 2 lado a lado con divisor vertical */
+  /* reserva escritorio */
   .portada {
     height: 340px;
-  }
-
-  .pasos-columnas {
-    display: flex;
-    align-items: stretch;
-    max-width: 1024px;
-    margin: 0 auto;
-  }
-
-  .pasos-columnas .paso {
-    flex: 1;
-    min-width: 0;
-    padding: 24px 32px 10px;
-  }
-
-  .pasos-columnas .paso .contenedor {
-    padding: 0;
-  }
-
-  .pasos-columnas .paso:first-child {
-    border-right: 1.5px solid var(--gris-borde);
   }
 
   .paso-titulo {
@@ -1253,11 +1251,6 @@ h1, h2, h3 {
   .horarios {
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-  }
-
-  .reserva .divisor {
-    max-width: 960px;
-    margin: 18px auto;
   }
 
   /* pago escritorio: resumen+datos a la izquierda, formas+confirmar a la derecha.
@@ -1679,12 +1672,8 @@ h1, h2, h3 {
   transform: scale(.97);
 }
 
-/* categoria activa */
-#filtro-todas:checked ~ .barra-categorias label[for="filtro-todas"],
-#filtro-faciales:checked ~ .barra-categorias label[for="filtro-faciales"],
-#filtro-peluqueria:checked ~ .barra-categorias label[for="filtro-peluqueria"],
-#filtro-masaje:checked ~ .barra-categorias label[for="filtro-masaje"],
-#filtro-sauna:checked ~ .barra-categorias label[for="filtro-sauna"] {
+/* categoria activa (buscar-servicios.js pone la clase .activa al chip) */
+.cat-chip.activa {
   background: var(--highlight);
   color: #fff;
   border-color: var(--secundario);
@@ -1771,19 +1760,6 @@ h1, h2, h3 {
   background: #fff;
   color: var(--secundario);
   border: 1.5px solid var(--secundario);
-}
-
-/* filtrado solo con CSS: los radios ocultos deciden que tarjetas se ven */
-.radio-input:checked ~ .rejilla-busqueda .tarjeta-servicio {
-  display: none;
-}
-
-#filtro-todas:checked ~ .rejilla-busqueda .tarjeta-servicio,
-#filtro-faciales:checked ~ .rejilla-busqueda .tarjeta-servicio.cat-faciales,
-#filtro-peluqueria:checked ~ .rejilla-busqueda .tarjeta-servicio.cat-peluqueria,
-#filtro-masaje:checked ~ .rejilla-busqueda .tarjeta-servicio.cat-masaje,
-#filtro-sauna:checked ~ .rejilla-busqueda .tarjeta-servicio.cat-sauna {
-  display: flex;
 }
 
 /* --- informacion de una categoria --- */
@@ -1922,8 +1898,6 @@ h1, h2, h3 {
   .servicio-contenido { padding: 28px 32px 8px; }
   .servicio-titulo { font-size: 30px; }
   .servicio-desc { font-size: 16px; }
-  .servicio .divisor { max-width: 960px; margin: 18px auto; }
-
   .barra-categorias { padding: 26px 32px 8px; }
   .rejilla-busqueda { flex-direction: row; flex-wrap: wrap; gap: 24px; padding: 16px 32px 32px; }
   .tarjeta-servicio { flex: 1 1 calc(33.333% - 16px); min-width: 0; }
@@ -1942,49 +1916,10 @@ h1, h2, h3 {
 }
 
 /* ============================================================
-   nuevo proceso de reserva del detalle de servicio (solo HTML/CSS)
+   reserva (reserva.html): dias, horas y resumen de la cita
+   (.cal-dia y .hora-pill los generan js/templates.js;
+    .cita-card es el resumen antes de pagar)
    ============================================================ */
-
-#proceso-reserva {
-  scroll-margin-top: 96px;
-}
-
-.reserva-nueva .paso {
-  padding: 16px 14px 6px;
-}
-
-/* calendario tipo horario: mes, dias y flecha */
-.calendario {
-  background: #fff;
-  border: 1.5px solid var(--gris-borde);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(98,139,140,.18);
-  margin-top: 4px;
-}
-
-.calendario-mes {
-  background: var(--primario-suave);
-  color: var(--secundario);
-  text-align: center;
-  font-family: 'Belgrano', serif;
-  font-size: 16px;
-  padding: 12px;
-}
-
-.calendario-dias {
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--gris-borde);
-}
-
-.calendario-dias-lista {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  flex: 1;
-  padding: 16px 8px 14px 14px;
-}
 
 .cal-dia {
   flex: 0 0 42px;
@@ -1999,38 +1934,10 @@ h1, h2, h3 {
   transition: background-color .3s ease-in, color .3s ease-in, transform .3s ease-in;
 }
 
-.cal-dia-inactivo {
-  opacity: .35;
-}
-
 .radio-input:checked + .cal-dia {
   background: var(--highlight);
   color: #fff;
   transform: scale(1.05);
-}
-
-.cal-flecha {
-  flex: 0 0 38px;
-  text-align: center;
-  text-decoration: none;
-  color: var(--secundario);
-  font-size: 22px;
-  line-height: 1;
-}
-
-/* rejilla de horas: radios ocultos y etiquetas como botones */
-.horas-preview,
-.terapeuta-horas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 14px;
-}
-
-.horas-preview .turno-titulo,
-.terapeuta-horas .turno-titulo {
-  grid-column: 1 / -1;
-  margin: 0 0 4px;
 }
 
 .hora-pill {
@@ -2038,38 +1945,7 @@ h1, h2, h3 {
   padding: 10px 4px;
 }
 
-.ver-horas {
-  text-align: center;
-  padding: 0 14px 16px;
-  font-size: 13px;
-}
-
-.ver-horas a {
-  color: var(--secundario);
-}
-
-/* lista desplegable de terapeutas */
-.terapeutas .terapeuta-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.terapeuta-opcion {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1.5px solid var(--gris-borde);
-  border-radius: 16px;
-  padding: 10px 12px;
-  cursor: pointer;
-  transition: background-color .3s ease-in, border-color .3s ease-in, transform .3s ease-in;
-}
-
-.terapeuta-opcion:active {
-  transform: scale(.99);
-}
-
+/* avatar con la inicial del terapeuta (templates.opcionTerapeutaTemplate) */
 .terapeuta-avatar {
   width: 40px;
   height: 40px;
@@ -2084,56 +1960,7 @@ h1, h2, h3 {
   font-size: 17px;
 }
 
-.terapeuta-datos {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.terapeuta-datos strong {
-  font-family: 'Belgrano', serif;
-  font-weight: 400;
-  font-size: 15px;
-  color: var(--secundario);
-}
-
-.terapeuta-datos small {
-  font-size: 12px;
-  color: #6d8181;
-}
-
-.terapeuta-flecha {
-  color: var(--secundario);
-  font-size: 20px;
-}
-
-#ter-claudia:checked ~ .terapeutas label[for="ter-claudia"],
-#ter-lucia:checked ~ .terapeutas label[for="ter-lucia"],
-#ter-mario:checked ~ .terapeutas label[for="ter-mario"] {
-  background: var(--primario);
-  border-color: var(--secundario);
-}
-
-/* al elegir terapeuta se muestran sus horas; al elegir hora, el resumen */
-.terapeuta-horas {
-  display: none;
-}
-
-#ter-claudia:checked ~ #horas-claudia,
-#ter-lucia:checked ~ #horas-lucia,
-#ter-mario:checked ~ #horas-mario {
-  display: grid;
-}
-
-.terapeuta-horas .cita-card {
-  display: none;
-}
-
-.terapeuta-horas .radio-input:checked ~ .cita-card {
-  display: block;
-}
-
+/* resumen de la cita (reserva.html, antes de ir a pago) */
 .cita-card {
   grid-column: 1 / -1;
   background: var(--primario);
@@ -2163,25 +1990,5 @@ h1, h2, h3 {
 
 /* telefonos pequenos */
 @media (max-width: 375px) {
-  .reserva-nueva .paso { padding: 14px 10px 4px; }
-  .calendario-dias-lista { padding: 14px 6px 12px 10px; }
   .cal-dia { flex-basis: 38px; }
-  .horas-preview, .terapeuta-horas { padding: 12px 10px; gap: 8px; }
-}
-
-/* tablet */
-@media (376px <= width <= 768px) {
-  .reserva-nueva .paso { padding: 22px 24px 8px; }
-  .calendario-dias-lista { padding: 20px 24px 18px; gap: 10px; }
-  .horas-preview, .terapeuta-horas { grid-template-columns: repeat(5, 1fr); padding: 18px 24px; }
-  .ver-horas { padding-bottom: 20px; }
-}
-
-/* escritorio */
-@media (769px <= width) {
-  .reserva-nueva .paso { padding: 28px 32px 10px; }
-  .reserva-nueva .paso .contenedor { padding: 0; }
-  .calendario-dias-lista { padding: 22px 32px 20px; gap: 12px; }
-  .horas-preview, .terapeuta-horas { grid-template-columns: repeat(5, 1fr); padding: 20px 32px; }
-  .ver-horas { padding-bottom: 22px; }
 }
