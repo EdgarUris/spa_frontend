@@ -88,6 +88,30 @@ export function opcionLocalTemplate(sucursal, indice, seleccionado = false) {
 }
 
 /**
+ * Modal de confirmación reutilizable (mis-reservaciones, etc.).
+ * El controlador decide qué hacer con #modal-btn-confirmar
+ * y #modal-btn-volver; un clic en el overlay también cierra.
+ */
+export function modalConfirmacionTemplate({
+  titulo = 'Confirmar',
+  mensaje = '',
+  textoConfirmar = 'Confirmar',
+  textoCancelar = 'Volver'
+} = {}) {
+  return `
+    <div class="modal-overlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-mensaje">
+        <h2 class="modal-titulo" id="modal-titulo">${escaparHtml(titulo)}</h2>
+        <p class="modal-mensaje" id="modal-mensaje">${escaparHtml(mensaje)}</p>
+        <div class="modal-acciones">
+          <button type="button" class="btn btn-outline" id="modal-btn-volver">${escaparHtml(textoCancelar)}</button>
+          <button type="button" class="btn-grande btn-modal-confirmar" id="modal-btn-confirmar">${escaparHtml(textoConfirmar)}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/**
  * Día seleccionable del calendario. value = YYYY-MM-DD.
  */
 export function diaTemplate(fecha, indice, seleccionado = false) {

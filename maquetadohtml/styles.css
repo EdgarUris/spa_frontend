@@ -805,6 +805,76 @@ button.pago-btn {
   transform: scale(.97);
 }
 
+/* modal de confirmacion (templates.modalConfirmacionTemplate) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 40, 40, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: #fff;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+  padding: 24px 20px 20px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-titulo {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.modal-mensaje {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #415555;
+  margin-bottom: 20px;
+}
+
+.modal-acciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* boton destructivo del modal (confirmar la cancelacion) */
+.btn-modal-confirmar {
+  background: #b85c5c;
+  min-width: 130px;
+}
+
+.btn-modal-confirmar:active {
+  background: #a34a4a;
+}
+
+@media (max-width: 375px) {
+  .modal {
+    padding: 20px 14px 16px;
+  }
+
+  .modal-titulo {
+    font-size: 17px;
+  }
+
+  .modal-mensaje {
+    font-size: 13.5px;
+  }
+}
+
 /* linea divisoria entre bloques porque css no me deja editar el color graaacias por tanto me lastimas*/
 .divisor {
   border: none;

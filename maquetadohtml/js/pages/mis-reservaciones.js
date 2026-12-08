@@ -1,8 +1,14 @@
 import CitaService from '../../../services/CitaService.js';
+import { modalConfirmacionTemplate } from '../templates.js';
 
 const DIAS_CORTOS = ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'];
 
+// Cita esperando confirmacion en el modal (null = modal cerrado)
+let citaPendienteCancelar = null;
+let botonOrigenModal = null;
+
 document.addEventListener('DOMContentLoaded', () => {
+  configurarModalCancelar();
   cargarMisReservaciones();
 });
 
@@ -132,8 +138,8 @@ function crearTarjetaCita(cita, puedeCancelar) {
     btnCancelar.className = 'btn-cancelar';
     btnCancelar.textContent = 'Cancelar';
 
-    btnCancelar.addEventListener('click', async () => {
-      await manejarCancelacion(cita.idCita, btnCancelar);
+    btnCancelar.addEventListener('click', () => {
+      abrirModalCancelar(cita, btnCancelar);
     });
 
     side.append(btnCancelar);
@@ -141,6 +147,80 @@ function crearTarjetaCita(cita, puedeCancelar) {
 
   card.append(badge, tipo, info, side);
   return card;
+}
+
+/**
+ * Modal de confirmacion: se abre antes de cancelar y solo al
+ * confirmar se llama a manejarCancelacion. Se cierra con el
+ * boton "No, volver", con Escape o con un clic fuera de la tarjeta.
+ */
+function configurarModalCancelar() {
+  const contenedor = document.getElementById('modal-cancelar');
+  if (!contenedor) return;
+
+  contenedor.addEventListener('click', (evento) => {
+    if (evento.target.closest('#modal-btn-confirmar')) {
+      confirmarCancelacionModal();
+    } else if (evento.target.closest('#modal-btn-volver')
+               || evento.target.classList?.contains('modal-overlay')) {
+      cerrarModalCancelar();
+    }
+  });
+
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && !contenedor.hidden) cerrarModalCancelar();
+  });
+}
+
+function abrirModalCancelar(cita, boton) {
+  const contenedor = document.getElementById('modal-cancelar');
+  if (!contenedor) return;
+
+  citaPendienteCancelar = cita;
+  botonOrigenModal = boton;
+
+  const inicio = cita.fechaHoraInicio ? new Date(cita.fechaHoraInicio) : null;
+  const fin = cita.fechaHoraFin ? new Date(cita.fechaHoraFin) : null;
+  const fechaTexto = inicio && !Number.isNaN(inicio.getTime())
+    ? `${capitalizar(inicio.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))} · ${formatearRangoHora(inicio, fin)}`
+    : '';
+
+  contenedor.innerHTML = modalConfirmacionTemplate({
+    titulo: 'Cancelar reservación',
+    mensaje: `Vas a cancelar "${cita.nombreServicio || 'tu servicio'}"${fechaTexto ? ` (${fechaTexto})` : ''}. Esta acción no se podrá deshacer.`,
+    textoConfirmar: 'Sí, cancelar',
+    textoCancelar: 'No, volver'
+  });
+  contenedor.hidden = false;
+
+  // El foco va a la opcion segura ("No, volver") por si es cancelacion accidental.
+  contenedor.querySelector('#modal-btn-volver')?.focus();
+}
+
+function cerrarModalCancelar(devolverFoco = true) {
+  const contenedor = document.getElementById('modal-cancelar');
+  if (!contenedor) return;
+
+  contenedor.innerHTML = '';
+  contenedor.hidden = true;
+  citaPendienteCancelar = null;
+
+  if (devolverFoco && botonOrigenModal?.isConnected) botonOrigenModal.focus();
+  botonOrigenModal = null;
+}
+
+async function confirmarCancelacionModal() {
+  if (!citaPendienteCancelar) return;
+
+  const { idCita } = citaPendienteCancelar;
+  const boton = botonOrigenModal;
+  cerrarModalCancelar(false);
+
+  await manejarCancelacion(idCita, boton);
+}
+
+function capitalizar(texto) {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
 async function manejarCancelacion(idCita, boton) {
