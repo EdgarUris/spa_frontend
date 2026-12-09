@@ -100,6 +100,64 @@ async function iniciar() {
 
   renderizarTarjeta(estado.borrador);
   renderizarDatosCliente();
+  renderizarBotonPayPal();
+}
+
+function renderizarBotonPayPal() {
+  const contenedor = document.getElementById('paypal-button-container');
+  if (!contenedor || !estado.idCita || !window.paypal?.Buttons) return;
+
+  contenedor.innerHTML = '';
+
+  window.paypal.Buttons({
+    createOrder: async () => {
+      if (estado.procesando || estado.redirigiendo) {
+        throw new Error('Hay un pago en proceso.');
+      }
+      try {
+        const data = await request(`/paypal/orders/${encodeURIComponent(estado.idCita)}`, {
+          method: 'POST'
+        });
+        if (!data?.orderId) {
+          throw new Error('No se pudo iniciar el pago con PayPal.');
+        }
+        return data.orderId;
+      } catch (error) {
+        mostrarEstado(error.message || 'No se pudo iniciar el pago con PayPal.', true);
+        throw error;
+      }
+    },
+    onApprove: async (data) => {
+      if (estado.procesando || estado.redirigiendo) return;
+      estado.procesando = true;
+      deshabilitarBotones(true);
+      mostrarEstado('Confirmando tu pago con PayPal...', false);
+
+      try {
+        await request(
+          `/paypal/orders/${encodeURIComponent(data.orderID)}/capture?idCita=${encodeURIComponent(estado.idCita)}`,
+          { method: 'POST' }
+        );
+
+        sessionStorage.removeItem('reservaActual');
+        localStorage.removeItem('idCita');
+        mostrarEstado('Pago con PayPal realizado. Tu reservación quedó registrada.', false);
+        estado.redirigiendo = true;
+        setTimeout(() => {
+          window.location.href = 'mis-reservaciones.html';
+        }, 900);
+      } catch (error) {
+        deshabilitarBotones(false);
+        estado.procesando = false;
+        mostrarEstado(error.message || 'Error al confirmar el pago con PayPal.', true);
+      }
+    },
+    onError: (err) => {
+      if (!estado.procesando && !estado.redirigiendo) {
+        mostrarEstado(err?.message || 'Ocurrió un error al abrir o procesar PayPal.', true);
+      }
+    }
+  }).render('#paypal-button-container');
 }
 
 async function confirmarPagoEfectivo() {
@@ -227,6 +285,12 @@ function tieneDatosParaTarjeta(reserva) {
 function deshabilitarBotones(deshabilitar) {
   if (elementos.btnEfectivo) elementos.btnEfectivo.disabled = deshabilitar;
   if (elementos.btnConfirmar) elementos.btnConfirmar.disabled = deshabilitar;
+
+  const contenedorPayPal = document.getElementById('paypal-button-container');
+  if (contenedorPayPal) {
+    contenedorPayPal.style.pointerEvents = deshabilitar ? 'none' : '';
+    contenedorPayPal.style.opacity = deshabilitar ? '0.6' : '';
+  }
 }
 
 /**

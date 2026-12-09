@@ -62,12 +62,9 @@
           <div class="dato-card" id="datos-cliente">Cargando tus datos...</div>
         </div>
 
-        <!-- si quieren agregar un metodo de pago agreguen un a y le pueden poner imagen adentro-->
         <div class="pago-col">
           <h2 class="subtitulo">Formas de pago</h2>
-          <a href="#" class="paypal-btn">
-            <img src="img/metodoPaypal.png" alt="Pagar con PayPal">
-          </a>
+          <div id="paypal-button-container"></div>
           <button type="button" class="pago-btn" id="btn-efectivo" aria-pressed="false">Pago en efectivo</button>
         </div>
       </div>
@@ -84,7 +81,7 @@
     <small>© Equipo Azul</small>
   </footer>
   <script type="module" src="js/core/header.js"></script>
-
+  <script src="https://www.paypal.com/sdk/js?client-id=ASLP8PdR6HTOF_JHAxIyJInKsQSCaC9sXR5TXKADiWVK-shq_NJsKXHpsatZbIxqdoQjpbJMIRL-2XJ7&currency=MXN"></script>
   <script type="module" src="js/pages/pago.js"></script>
 </body>
 </html>
