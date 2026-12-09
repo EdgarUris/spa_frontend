@@ -47,12 +47,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-/** Solo permite rutas relativas del frontend para evitar redirecciones externas. */
+/** Solo permite rutas del mismo origen para evitar redirecciones externas
+ *  y URLs peligrosas como `javascript:` o `data:`. */
 function obtenerRedirect() {
   const destino = new URLSearchParams(window.location.search).get('redirect');
-  return destino && !destino.startsWith('http') && !destino.startsWith('//')
-    ? destino
-    : 'index.html';
+  if (!destino) return 'index.html';
+
+  try {
+    const url = new URL(destino, window.location.href);
+    const mismoOrigen = url.origin === window.location.origin;
+    const protocoloWeb = url.protocol === 'http:' || url.protocol === 'https:';
+    if (!mismoOrigen || !protocoloWeb) return 'index.html';
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return 'index.html';
+  }
 }
 
 function mostrarMensaje(el, texto, esError) {

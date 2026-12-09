@@ -38,6 +38,8 @@ const estado = {
 };
 
 let elementos = {};
+// Identifica la última consulta de disponibilidad para descartar respuestas viejas.
+let disponibilidadToken = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
   elementos = {
@@ -239,11 +241,15 @@ async function seleccionarSucursal(idSucursal) {
 function generarHorarios() {
   if (!elementos.horariosMatutino || !elementos.horariosVespertino) return;
 
-  const apertura = templates.minutosDesdeHora(estado.sucursal?.horaApertura);
-  const cierre = templates.minutosDesdeHora(estado.sucursal?.horaCierre);
+  const horaApertura = estado.sucursal?.horaApertura;
+  const horaCierre = estado.sucursal?.horaCierre;
   const duracion = Number(estado.servicio?.duracion);
+  const apertura = templates.minutosDesdeHora(horaApertura);
+  const cierre = templates.minutosDesdeHora(horaCierre);
 
-  if (!apertura || !cierre || !duracion || duracion <= 0) {
+  // Se valida el texto original: "00:00" es una hora válida aunque valga 0.
+  if (!horaApertura || !horaCierre || !duracion || duracion <= 0
+      || !(cierre > apertura)) {
     elementos.horariosMatutino.innerHTML = '';
     elementos.horariosVespertino.innerHTML = '<p class="form-mensaje">Horarios no disponibles.</p>';
     return;
@@ -284,21 +290,34 @@ function generarHorarios() {
 async function verificarDisponibilidad() {
   if (!estado.terapeuta || !estado.fecha) return;
 
+  const token = ++disponibilidadToken;
+  const idTerapeuta = estado.terapeuta.idTerapeuta;
+  const fecha = estado.fecha;
+
   try {
     const cupos = await TerapeutaService.obtenerDisponibilidad(
-      estado.terapeuta.idTerapeuta,
-      estado.fecha,
+      idTerapeuta,
+      fecha,
       estado.servicio?.duracion
     );
+    // Si mientras tanto se eligió otro terapeuta/día, esta respuesta ya no sirve.
+    if (!respuestaVigente(token, idTerapeuta, fecha)) return;
     estado.cuposDisponibles = new Set(
       (Array.isArray(cupos) ? cupos : []).map((hora) => String(hora).slice(0, 5))
     );
   } catch {
     // Si la API no responde, se mantienen los horarios calculados del local.
+    if (!respuestaVigente(token, idTerapeuta, fecha)) return;
     estado.cuposDisponibles = null;
   }
 
   generarHorarios();
+}
+
+function respuestaVigente(token, idTerapeuta, fecha) {
+  return token === disponibilidadToken
+    && estado.fecha === fecha
+    && String(estado.terapeuta?.idTerapeuta) === String(idTerapeuta);
 }
 
 function configurarEventos() {

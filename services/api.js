@@ -7,7 +7,9 @@ export const BASE_URL = "http://localhost:8080/api";
 export async function request(path, options = {}) {
     const { method = 'GET', body, requiresAuth = true } = options;
 
-const headers = { 'Content-Type': 'application/json' };
+    // Content-Type solo se envía si hay cuerpo; en GET/PATCH sin body
+    // provoca un preflight CORS innecesario.
+    const headers = body !== undefined ? { 'Content-Type': 'application/json' } : {};
 
     //las rutas protegidas necesitan el token guardado del inicio sesion
     if (requiresAuth) {
@@ -33,7 +35,12 @@ const headers = { 'Content-Type': 'application/json' };
             localStorage.removeItem('user');
         }
 
-        const errorMsg = data?.detalles?.join(', ')
+        // `detalles` puede venir como array, string u objeto según el backend.
+        const detalles = Array.isArray(data?.detalles)
+            ? data.detalles.join(', ')
+            : (data?.detalles != null ? String(data.detalles) : '');
+
+        const errorMsg = detalles
             || data?.mensaje
             || data?.error
             || `Ocurrió un error al procesar la solicitud (${response.status})`;

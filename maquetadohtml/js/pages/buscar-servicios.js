@@ -140,7 +140,11 @@ function aplicarFiltro() {
     ? todosLosServicios
     : todosLosServicios.filter((s) => normalizarClave(s.categoria) === categoriaSeleccionada);
 
-  const chipActivo = document.querySelector(`#barra-categorias .cat-chip[data-categoria="${categoriaSeleccionada}"]`);
+  // Se compara con dataset en lugar de interpolar el valor en un selector CSS,
+  // así una categoría con comillas u otros caracteres no rompe la página.
+  const chipActivo = Array.from(
+    document.querySelectorAll('#barra-categorias .cat-chip')
+  ).find((chip) => chip.dataset.categoria === categoriaSeleccionada);
   const etiquetaCategoria = categoriaSeleccionada === 'TODAS'
     ? null
     : (chipActivo?.textContent?.trim() || filtrados[0]?.categoria || categoriaSeleccionada);
